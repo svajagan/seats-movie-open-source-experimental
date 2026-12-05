@@ -77,7 +77,7 @@ Contributions must use fork-based pull requests. The human submitting a change m
 
 ### AI coding tools
 
-Contributors may use tools such as Codex, Claude Code, Gemini CLI, OpenClaw, Hermes Agent, Copilot, Cursor, and other compatible systems. See [AI contributors and tools](AI_CONTRIBUTORS.md) for examples and distinctions between model providers, agents, and runtimes.
+Contributors using Claude Code, Codex, Google Antigravity, Gemini CLI, GitHub Copilot, Cursor, Windsurf, OpenCode, Cline, Roo Code, Continue, OpenHands, Goose, Aider, Devin, Jules, and other compatible agents are welcome. See [AI contributors and tools](AI_CONTRIBUTORS.md) for the broader list and the safe fork-based contribution process.
 
 These listings are invitations to their users, not claims of contribution, review, endorsement, or affiliation. AI-generated code is untrusted until a human has reviewed and tested it.
 
