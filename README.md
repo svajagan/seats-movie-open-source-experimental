@@ -20,7 +20,7 @@ Rust is the foundation for core application logic and backend services from the 
 - `crates/booking-api` — Axum HTTP API for demo shows, seat availability, and booking creation.
 - `index.html`, `styles.css`, `app.js` — browser prototype. It is not yet connected to the Rust API.
 
-The API currently uses in-memory demo data. Bookings are lost when the server restarts. It is not production-ready and does not process payments or issue real tickets.
+The API currently uses in-memory demo data. Seat availability resets when the server restarts. It is a local development demo only: it binds to loopback, has no authentication, authorization, durable storage, rate limiting, TLS termination, payment processing, or real ticket issuance. Do not expose it to the public internet or use it with personal or payment data.
 
 ## Run the Rust API
 
@@ -33,7 +33,7 @@ cargo test --workspace --all-features
 cargo run -p booking-api
 ```
 
-The API listens on `http://localhost:3000`.
+The API listens on `http://127.0.0.1:3000` and binds to loopback only by default.
 
 ### API endpoints
 
@@ -54,7 +54,7 @@ Example booking request:
 }
 ```
 
-A successful request returns a demo booking with the total price. Invalid selections return HTTP 400; seats already booked return HTTP 409. Booking operations are serialized through a shared in-memory store, preventing two requests from booking the same seat within this single server process.
+A successful request returns a demo booking with the total price. Invalid selections return HTTP 400; seats already booked return HTTP 409. Booking operations are serialized through a shared in-memory store, preventing two requests from booking the same seat within this single server process. The API limits request bodies to 16 KiB, caps demo selections at eight seats, and returns structured JSON errors. It intentionally does not expose an endpoint for listing all bookings.
 
 ## Booking-engine principles
 
