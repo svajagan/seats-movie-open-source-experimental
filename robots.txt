@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://svajagan.github.io/seats-movie-open-source-experimental/sitemap.xml
