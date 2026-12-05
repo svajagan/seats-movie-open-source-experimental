@@ -1,5 +1,5 @@
 use axum::{
-    extract::{DefaultBodyLimit, Path, State},
+    extract::{rejection::JsonRejection, DefaultBodyLimit, Path, State},
     http::StatusCode,
     response::{IntoResponse, Response},
     routing::{get, post},
@@ -105,8 +105,16 @@ async fn get_seats(
 
 async fn create_booking(
     State(state): State<AppState>,
-    Json(request): Json<CreateBookingRequest>,
+    payload: Result<Json<CreateBookingRequest>, JsonRejection>,
 ) -> Result<(StatusCode, Json<Booking>), ApiError> {
+    let Json(request) = payload.map_err(|_| {
+        ApiError(
+            StatusCode::BAD_REQUEST,
+            "invalid_json",
+            "Request body must be valid JSON with show_id and seats.".into(),
+        )
+    })?;
+
     if request.show_id.is_empty() || request.show_id.len() > 64 {
         return Err(ApiError(
             StatusCode::BAD_REQUEST,
