@@ -19,7 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Detect Rust workspace
         id: detect
@@ -30,18 +32,18 @@ jobs:
             echo "Rust workspace detected."
           else
             echo "has_rust=false" >> "$GITHUB_OUTPUT"
-            echo "No Cargo.toml found yet; Rust checks are not applicable to this prototype."
+            echo "No Cargo.toml found; Rust checks are not applicable."
           fi
 
       - name: Install stable Rust
         if: steps.detect.outputs.has_rust == 'true'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           components: rustfmt, clippy
 
       - name: Cache Rust build
         if: steps.detect.outputs.has_rust == 'true'
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Check formatting
         if: steps.detect.outputs.has_rust == 'true'
