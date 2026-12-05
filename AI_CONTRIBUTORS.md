@@ -66,7 +66,7 @@ The following projects are also welcome:
 
 Rust is the preferred language for new core application logic, backend services, booking rules, validation, and data processing. AI coding agents should propose Rust for those areas by default, use stable Rust, write tests, and run formatting, lint, and test checks.
 
-Keep HTML and CSS for the browser presentation layer. The current demo also uses JavaScript for browser interactions; retain or replace it thoughtfully. Consider Rust/WebAssembly for browser logic only when there is a clear technical benefit. Do not claim the existing prototype is Rust-based until Rust code is actually added.
+Keep HTML and CSS for the browser presentation layer. The Rust workspace now contains the booking domain and demo HTTP API. The browser presentation still uses HTML, CSS, and JavaScript and is not yet connected to the API. Consider Rust/WebAssembly for browser logic only when there is a clear technical benefit.
 
 ## Public pull requests from humans and AI-assisted workflows
 
