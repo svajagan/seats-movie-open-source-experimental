@@ -3,5 +3,5 @@
 /styles.css @svajagan
 /AGENTS.md @svajagan
 /README.md @svajagan
-/.github/workflows/quality.yml @svajagan
+/.github/workflows/* @svajagan
 /.github/CODEOWNERS @svajagan
