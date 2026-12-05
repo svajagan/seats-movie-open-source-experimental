@@ -16,15 +16,17 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze JavaScript
+    name: Analyze JavaScript and GitHub Actions workflows
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
-          languages: javascript
+          languages: javascript, actions
           build-mode: none
       - name: Run CodeQL analysis
         uses: github/codeql-action/analyze@v3
