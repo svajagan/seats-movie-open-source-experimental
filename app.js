@@ -1,51 +1,129 @@
+const API_BASE = document.querySelector('meta[name="booking-api-base"]')?.content?.replace(/\/$/, "") || "";
 const map = document.getElementById("seatMap");
 const selectedSeats = new Set();
-const occupied = new Set(["A3","A4","B6","C2","C7","D4","E5","F1","F8"]);
-const rows = ["A","B","C","D","E","F"];
-const priceByTime = {"10:30 AM":180,"1:45 PM":220,"6:15 PM":250};
-let selectedTime = "10:30 AM";
+let activeShow = null;
+let priceInr = 0;
+let bookingInProgress = false;
 
-rows.forEach((row, rowIndex) => {
-  for (let col = 1; col <= 8; col++) {
-    const id = row + col;
+const byId = (id) => document.getElementById(id);
+const apiUrl = (path) => API_BASE + path;
+
+async function api(path, options = {}) {
+  const response = await fetch(apiUrl(path), {
+    ...options,
+    headers: { Accept: "application/json", ...(options.body ? { "Content-Type": "application/json" } : {}), ...options.headers }
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const error = payload?.error;
+    throw new Error(error?.message || "The booking service returned HTTP " + response.status + ".");
+  }
+  return payload;
+}
+
+function showStatus(message, isError = false) {
+  byId("apiStatus").textContent = message;
+  byId("apiStatus").classList.toggle("error", isError);
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(date);
+}
+
+function updateSummary() {
+  const seats = [...selectedSeats].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  byId("selectedSeats").textContent = seats.length ? seats.join(", ") : "No seats selected";
+  byId("totalPrice").textContent = "₹" + (seats.length * priceInr).toLocaleString("en-IN");
+  byId("continueBtn").disabled = !seats.length || bookingInProgress || !activeShow;
+}
+
+function renderSeatMap(seats) {
+  map.replaceChildren();
+  selectedSeats.clear();
+  for (const item of seats) {
     const seat = document.createElement("button");
     seat.type = "button";
-    seat.className = "seat" + (occupied.has(id) ? " occupied" : "");
-    seat.textContent = id;
-    seat.setAttribute("aria-label", "Seat " + id + (occupied.has(id) ? ", occupied" : ""));
-    seat.disabled = occupied.has(id);
+    seat.className = "seat" + (item.available ? "" : " occupied");
+    seat.textContent = item.id;
+    seat.disabled = !item.available;
+    seat.setAttribute("aria-label", "Seat " + item.id + (item.available ? ", available" : ", booked"));
     seat.setAttribute("aria-pressed", "false");
     seat.addEventListener("click", () => {
-      if (selectedSeats.has(id)) selectedSeats.delete(id);
-      else selectedSeats.add(id);
-      seat.classList.toggle("selected", selectedSeats.has(id));
-      seat.setAttribute("aria-pressed", String(selectedSeats.has(id)));
+      if (selectedSeats.has(item.id)) selectedSeats.delete(item.id);
+      else selectedSeats.add(item.id);
+      seat.classList.toggle("selected", selectedSeats.has(item.id));
+      seat.setAttribute("aria-pressed", String(selectedSeats.has(item.id)));
       updateSummary();
     });
     map.appendChild(seat);
   }
-});
-
-document.querySelectorAll(".time").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelector(".time.active")?.classList.remove("active");
-    button.classList.add("active");
-    selectedTime = button.dataset.time;
-    updateSummary();
-  });
-});
-
-function updateSummary() {
-  const seats = [...selectedSeats].sort();
-  document.getElementById("selectedSeats").textContent = seats.length ? seats.join(", ") : "No seats selected";
-  document.getElementById("totalPrice").textContent = "₹" + (seats.length * priceByTime[selectedTime]).toLocaleString("en-IN");
-  document.getElementById("continueBtn").disabled = seats.length === 0;
+  updateSummary();
 }
 
-document.getElementById("continueBtn").addEventListener("click", () => {
-  const seats = [...selectedSeats].sort().join(", ");
-  const toast = document.getElementById("toast");
-  toast.textContent = "Demo selection: " + seats + " · " + selectedTime + ". No ticket was booked.";
-  toast.classList.add("show");
-  window.setTimeout(() => toast.classList.remove("show"), 3600);
+async function loadSeats() {
+  if (!activeShow) return;
+  const data = await api("/api/shows/" + encodeURIComponent(activeShow.id) + "/seats");
+  renderSeatMap(data.seats);
+}
+
+async function loadShows() {
+  try {
+    const shows = await api("/api/shows");
+    if (!Array.isArray(shows) || shows.length === 0) throw new Error("No demo shows are currently configured.");
+    activeShow = shows[0];
+    priceInr = activeShow.price_inr;
+    byId("movieTitle").textContent = activeShow.movie_title;
+    byId("theatreName").textContent = activeShow.theatre_name + " · Select seats to see the server price";
+    byId("showVenue").textContent = activeShow.theatre_name;
+    byId("movieDate").textContent = formatDate(activeShow.starts_at);
+    byId("showDate").textContent = formatDate(activeShow.starts_at);
+    const date = new Date(activeShow.starts_at);
+    byId("showTime").innerHTML = "";
+    const title = document.createElement("strong");
+    title.textContent = Number.isNaN(date.getTime()) ? activeShow.starts_at : new Intl.DateTimeFormat("en-IN", { timeStyle: "short" }).format(date);
+    const subtitle = document.createElement("small");
+    subtitle.textContent = "₹" + priceInr.toLocaleString("en-IN") + " · API demo";
+    byId("showTime").append(title, subtitle);
+    await loadSeats();
+    showStatus("Connected to the Rust booking API. Availability and prices are server-provided.");
+  } catch (error) {
+    activeShow = null;
+    map.replaceChildren();
+    byId("movieTitle").textContent = "Booking API unavailable";
+    byId("theatreName").textContent = "The static site needs a Rust API routed at the same origin under /api.";
+    byId("showVenue").textContent = "No live show data";
+    byId("showTime").textContent = "API offline";
+    showStatus(error.message + " GitHub Pages serves the frontend only; deploy the Rust API and configure a same-origin /api proxy.", true);
+    updateSummary();
+  }
+}
+
+byId("continueBtn").addEventListener("click", async () => {
+  if (!activeShow || !selectedSeats.size || bookingInProgress) return;
+  bookingInProgress = true;
+  updateSummary();
+  const seats = [...selectedSeats].sort();
+  try {
+    const booking = await api("/api/bookings", {
+      method: "POST",
+      body: JSON.stringify({ show_id: activeShow.id, seats })
+    });
+    const toast = byId("toast");
+    toast.textContent = "Demo booking " + booking.id + " confirmed · " + booking.seats.join(", ") + " · ₹" + booking.total_price_inr.toLocaleString("en-IN");
+    toast.classList.add("show");
+    selectedSeats.clear();
+    await loadSeats();
+    showStatus("Booking accepted by the Rust API. Demo inventory updated in memory.");
+    window.setTimeout(() => toast.classList.remove("show"), 4200);
+  } catch (error) {
+    showStatus(error.message + " Refreshing seat availability…", true);
+    try { await loadSeats(); } catch { /* Keep the original booking error visible. */ }
+  } finally {
+    bookingInProgress = false;
+    updateSummary();
+  }
 });
+
+loadShows();
