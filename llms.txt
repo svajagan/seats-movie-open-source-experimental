@@ -6,8 +6,8 @@
 
 - Independent implementation only. Do not copy seats.movie source code, assets, branding, private materials, or APIs.
 - The MIT license applies only to original code contributed to this repository, not to the original concept or third-party materials.
-- Rust is preferred for new core logic, backend services, booking rules, validation, and data processing.
-- The current API is a demo using in-memory state; it is not production-ready and does not process payments or issue real tickets.
+- Rust implements the booking domain and local demo HTTP API; the browser presentation remains HTML, CSS, and JavaScript.
+- The API is a local demo using in-memory state, binds to loopback by default, and is not production-ready. It has no authentication, durable storage, rate limiting, payment processing, or real ticket issuance.
 - Community contributions must use fork-based pull requests and human review. Do not push directly to upstream main.
 
 ## Start contributing
