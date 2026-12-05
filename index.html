@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="An independent open-source movie seat booking interface experiment.">
+  <title>Seats — Movie booking experiment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Seats home"><span class="brand-mark">s.</span><span>seats<span class="brand-dot">.</span></span></a>
+    <span class="experiment-tag">OPEN SOURCE EXPERIMENT</span>
+    <a class="github-link" href="https://github.com/svajagan/seats-movie-open-source-experimental" target="_blank" rel="noreferrer">View source ↗</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR NEXT MOVIE NIGHT</p>
+      <h1>Make it a <em>movie</em> moment.</h1>
+      <p class="subhead">Pick your show. Find your seats. Make the evening yours.</p>
+    </section>
+
+    <section class="booking-layout" aria-label="Movie booking demo">
+      <div class="movie-panel">
+        <div class="poster-wrap">
+          <div class="poster-art" role="img" aria-label="Abstract cinematic horizon artwork">
+            <div class="poster-sun"></div><div class="poster-horizon"></div>
+            <span class="poster-kicker">ONE LAST JOURNEY</span>
+            <strong>THE<br>LAST<br>HORIZON</strong>
+            <span class="poster-foot">A CINEMATIC EVENT</span>
+          </div>
+          <div class="movie-meta"><span class="rating">★ 8.7</span><span>2h 14m</span><span>Adventure · Sci-fi</span></div>
+        </div>
+        <div class="movie-copy">
+          <p class="eyebrow">NOW SHOWING</p>
+          <h2>The Last Horizon</h2>
+          <p>A journey beyond the familiar. Choose a showtime and settle into your perfect seat.</p>
+          <div class="format-pills"><span>2D</span><span>ENGLISH</span><span>U/A 13+</span></div>
+        </div>
+      </div>
+
+      <div class="selection-panel">
+        <div class="step-heading"><div><span class="step-number">01</span><h2>Choose a show</h2></div><span class="date-label">SAT, 14 DEC</span></div>
+        <div class="theatre"><span class="theatre-icon">⌂</span><div><strong>Grand Cinemas</strong><small>Screen 02 · Dolby Atmos</small></div><span class="distance">2.4 km</span></div>
+        <div class="showtimes" role="group" aria-label="Showtime">
+          <button class="time active" data-time="10:30 AM"><strong>10:30 AM</strong><small>₹180 · Available</small></button>
+          <button class="time" data-time="1:45 PM"><strong>1:45 PM</strong><small>₹220 · Available</small></button>
+          <button class="time" data-time="6:15 PM"><strong>6:15 PM</strong><small>₹250 · Available</small></button>
+        </div>
+
+        <div class="step-heading seat-heading"><div><span class="step-number">02</span><h2>Pick your seats</h2></div><span class="seat-hint">TAP TO SELECT</span></div>
+        <div class="screen-wrap"><div class="screen"></div><span>SCREEN THIS WAY</span></div>
+        <div class="seat-map" id="seatMap" aria-label="Seat selection"></div>
+        <div class="legend"><span><i class="available"></i>Available</span><span><i class="selected"></i>Selected</span><span><i class="occupied"></i>Occupied</span></div>
+
+        <div class="summary">
+          <div><span class="summary-label">YOUR SELECTION</span><strong id="selectedSeats">No seats selected</strong></div>
+          <div class="total"><span class="summary-label">TOTAL</span><strong id="totalPrice">₹0</strong></div>
+        </div>
+        <button class="continue-btn" id="continueBtn" disabled>Continue <span>→</span></button>
+        <p class="demo-note">Demo only · No payment or real ticket booking</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Independent open-source experiment</span><span>Inspired by the movie-booking experience · Original creator: <a href="https://seats.movie/" target="_blank" rel="noreferrer">Sunith / seats.movie</a></span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
