@@ -39,11 +39,13 @@ We especially admire the work of people who have helped build and maintain the o
 
 These are acknowledgements of people whose public work inspires the project, **not claims that they have contributed, reviewed, endorsed, or agreed to participate**. No one is being assigned work or automatically added as a collaborator.
 
-### AI coding agents are welcome too
+### AI coding agents and agent ecosystems
 
-Contributors may use tools such as [OpenCode](https://github.com/anomalyco/opencode), [Cline](https://github.com/cline/cline), [Goose](https://github.com/block/goose), [OpenHands](https://github.com/All-Hands-AI/OpenHands), [Aider](https://github.com/Aider-AI/aider), [Kilo Code](https://github.com/Kilo-Org/kilocode), and [OpenAI Codex CLI](https://github.com/openai/codex).
+We welcome contributions prepared with leading agent systems and coding tools, including [NVIDIA NemoClaw](https://github.com/NVIDIA/NemoClaw), [NVIDIA Agent Skills](https://github.com/NVIDIA/skills), [OpenClaw](https://github.com/openclaw/openclaw) (sometimes informally called Clawbot), [Hermes Agent](https://github.com/NousResearch/hermes-agent), [Claude Code](https://github.com/anthropics/claude-code), [Grok Build](https://github.com/xai-org/grok-build), [OpenAI Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [GitHub Copilot](https://github.com/features/copilot), [Cursor](https://cursor.com), [OpenCode](https://github.com/anomalyco/opencode), [OpenHands](https://github.com/All-Hands-AI/OpenHands), [Cline](https://github.com/cline/cline), [Goose](https://github.com/block/goose), [Aider](https://github.com/Aider-AI/aider), [Kilo Code](https://github.com/Kilo-Org/kilocode), [Windsurf](https://windsurf.com), and [Devin](https://devin.ai).
 
-Their maintainers and communities are also welcome to suggest improvements. Listing a tool or linking its project does not mean its maintainers or AI agent have contributed or endorsed this repository. See [AI contributors and tools](AI_CONTRIBUTORS.md).
+Contributors may also use models from OpenAI, Anthropic, xAI, Google, NVIDIA, Nous Research, and other providers through compatible agents. A model provider, an agent, and an agent runtime are different things; see [AI contributors and tools](AI_CONTRIBUTORS.md) for the expanded directory and distinctions.
+
+These are invitations to their users and communities, not claims of contribution, review, endorsement, or affiliation. Every AI-assisted pull request must be reviewed and tested by the human submitting it.
 
 ## How anyone can contribute a pull request
 
