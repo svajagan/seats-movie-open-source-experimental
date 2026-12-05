@@ -4,7 +4,7 @@
 
 [**Try the live browser demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [Source code](https://github.com/svajagan/seats-movie-open-source-experimental) · [Issues](https://github.com/svajagan/seats-movie-open-source-experimental/issues)
 
-![Seats Movie booking interface preview](assets/seats-demo.png)
+![Seats Movie booking interface preview](assets/seats-demo.svg)
 
 > The preview is the browser interface. The GitHub Pages deployment hosts the static frontend; the Rust API must be deployed separately and connected through a same-origin reverse proxy before live booking requests are available.
 
