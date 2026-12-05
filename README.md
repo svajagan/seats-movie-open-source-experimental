@@ -23,6 +23,19 @@ AI coding tools are welcome to help with implementation, testing, documentation,
 
 AI tools listed there are potential tools contributors can use; they are **not being represented as actual GitHub contributors** unless they make a real, accepted contribution. Human maintainers should review and approve every AI-generated change.
 
+## Automated development workflow
+
+Every pull request and push to `main` runs:
+
+- **Static checks:** JavaScript syntax, required project files, local asset references, and the Sunith attribution check.
+- **Secret scanning:** Gitleaks scans repository changes for accidentally committed credentials and tokens.
+- **CodeQL:** GitHub's static analysis checks JavaScript for security issues on pushes, pull requests, and a weekly schedule.
+- **Dependency maintenance:** Dependabot checks GitHub Actions dependencies weekly and opens update pull requests.
+
+Pull requests use a review checklist covering attribution, clean-room implementation, testing, accessibility, secrets, and disclosure of AI assistance. See [SECURITY.md](SECURITY.md) and [contribution guidelines](.github/CONTRIBUTING.md).
+
+Automated checks are not a substitute for human review. Review every AI-generated or automated change before merging.
+
 ## Run locally
 
 Open `index.html` in a browser. No build step or dependencies are required.
