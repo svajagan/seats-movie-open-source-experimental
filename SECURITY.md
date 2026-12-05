@@ -28,3 +28,18 @@ These automated checks are incomplete by design: they do not prove the applicati
 - Keep demo data fictional.
 - Report security-sensitive findings privately; do not publish a working exploit before maintainers can assess it.
 - Before any production deployment, require authentication and authorization, persistent transactional storage, rate limiting, TLS, logging and monitoring, backup/recovery procedures, privacy review, and an independent security assessment.
+
+## Repository settings and merge protection
+
+As checked on 6 December 2026, GitHub reports that the `main` branch does not have branch protection enabled. The contribution guide asks for human review, but that request is not technically enforced by the current repository settings.
+
+Before accepting community contributions at scale, a repository administrator should configure a ruleset for `main` that:
+
+- Requires pull requests and at least one human approval.
+- Requires the Rust, static-quality, secret-scan, and CodeQL checks to pass before merging.
+- Dismisses stale approvals when new commits are pushed and requires conversation resolution.
+- Blocks force pushes and branch deletion.
+- Requires approval for workflow runs from external contributors.
+- Keeps the default Actions token permissions read-only unless a workflow has a documented need for more.
+
+These controls must be enabled in GitHub repository settings; documentation and workflow YAML alone do not enforce branch protection or review requirements.
