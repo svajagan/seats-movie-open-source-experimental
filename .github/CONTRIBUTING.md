@@ -30,6 +30,12 @@ The original idea and concept belong to **Sunith**, creator of [seats.movie](htt
 - For browser interfaces, HTML and CSS remain appropriate. Use Rust compiled to WebAssembly for browser-side logic when it provides a clear benefit; do not force Rust into tasks where it makes the project harder to maintain.
 - The existing prototype uses plain HTML, CSS, and JavaScript. Do not claim it has been rewritten in Rust until a real Rust implementation is committed.
 
+## Instructions for coding agents
+
+Read the repository-root [AGENTS.md](../AGENTS.md) before making changes. It explains project boundaries, Rust-first architecture, booking invariants, test requirements, task coordination, and pull-request expectations.
+
+Choose a bounded task from [agent-tasks.md](../agent-tasks.md), check for duplicate work, and coordinate in its issue before substantial implementation. The human submitting the PR is responsible for reviewing and testing the complete change.
+
 ## Ways to contribute
 
 - Fix bugs or improve responsive layouts.
