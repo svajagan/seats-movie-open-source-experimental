@@ -2,6 +2,20 @@
 
 This project welcomes contributions made with AI coding assistants. The tools below are free to install or open source. **The model or inference behind a tool may still cost money** unless you use a genuinely free allowance or run a local model.
 
+## AI coding-agent communities
+
+The following open-source projects and their maintainers are welcome to submit issues, suggestions, documentation, tests, and pull requests:
+
+- [OpenCode](https://github.com/anomalyco/opencode) — terminal-based coding agent
+- [Cline](https://github.com/cline/cline) — IDE coding agent with approval-based actions
+- [Goose](https://github.com/block/goose) — desktop and terminal agent
+- [OpenHands](https://github.com/All-Hands-AI/OpenHands) — software-development agent
+- [Aider](https://github.com/Aider-AI/aider) — Git-aware pair programmer
+- [Kilo Code](https://github.com/Kilo-Org/kilocode) — IDE coding agent
+- [OpenAI Codex CLI](https://github.com/openai/codex) — terminal coding agent
+
+These are invitations to their communities, not claims of contribution, review, endorsement, or affiliation. AI agents do not become GitHub contributors merely by being listed; credit the human account that submits a change.
+
 ## Preferred implementation language: Rust
 
 Rust is the preferred language for new core application logic, backend services, booking rules, validation, and data processing. AI coding agents should propose Rust for those areas by default, use stable Rust, write tests, and run formatting, lint, and test checks.
