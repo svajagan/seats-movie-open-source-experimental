@@ -23,11 +23,45 @@ Rust is preferred for new core application logic, backend services, booking rule
 
 See [contribution guidelines](.github/CONTRIBUTING.md) for Rust standards and required checks.
 
+## Open invitation to the open-source community
+
+**Everyone is welcome to contribute** — experienced maintainers, first-time contributors, students, designers, accessibility specialists, security researchers, documentation writers, and people experimenting with AI coding agents.
+
+We especially admire the work of people who have helped build and maintain the open-source ecosystem, including:
+
+- [Linus Torvalds](https://github.com/torvalds) — Linux
+- [Graydon Hoare](https://github.com/graydon) — original creator of Rust
+- [Steve Klabnik](https://github.com/steveklabnik) — Rust documentation and community
+- [Carol Nichols](https://github.com/carols10cents) — Rust ecosystem and community
+- [Jon Gjengset](https://github.com/jonhoo) — Rust education and open-source work
+- [Mara Bos](https://github.com/m-ou-se) — Rust standard library and ecosystem
+- [Ashley Williams](https://github.com/ashleygwilliams) — Rust community and tooling
+
+These are acknowledgements of people whose public work inspires the project, **not claims that they have contributed, reviewed, endorsed, or agreed to participate**. No one is being assigned work or automatically added as a collaborator.
+
+### AI coding agents are welcome too
+
+Contributors may use tools such as [OpenCode](https://github.com/anomalyco/opencode), [Cline](https://github.com/cline/cline), [Goose](https://github.com/block/goose), [OpenHands](https://github.com/All-Hands-AI/OpenHands), [Aider](https://github.com/Aider-AI/aider), [Kilo Code](https://github.com/Kilo-Org/kilocode), and [OpenAI Codex CLI](https://github.com/openai/codex).
+
+Their maintainers and communities are also welcome to suggest improvements. Listing a tool or linking its project does not mean its maintainers or AI agent have contributed or endorsed this repository. See [AI contributors and tools](AI_CONTRIBUTORS.md).
+
+## How anyone can contribute a pull request
+
+This is a public repository. You do **not** need to be added as a collaborator to propose a change:
+
+1. Sign in to GitHub and fork this repository.
+2. Create a branch in your fork.
+3. Make your change and run the relevant checks.
+4. Push your branch to your fork.
+5. Open a pull request against this repository's `main` branch.
+
+Pull requests from community members and forks are welcome. Please use focused changes and follow the [contribution guidelines](.github/CONTRIBUTING.md). Maintainers will review submissions before merging. Public contribution does not grant permission to push directly to this repository's protected/default branch or bypass review.
+
 ## AI-assisted development
 
-AI coding tools are welcome to help with implementation, testing, documentation, accessibility, and bug fixes. See [AI contributors and tools](AI_CONTRIBUTORS.md) for free-to-install coding agents and how to contribute responsibly.
+AI coding tools are welcome to help with implementation, testing, documentation, accessibility, and bug fixes. AI-generated changes must be reviewed and tested by the human submitting the pull request. Disclose the tool/model and how it was used in the PR description.
 
-AI tools listed there are potential tools contributors can use; they are **not being represented as actual GitHub contributors** unless they make a real, accepted contribution. Human maintainers should review and approve every AI-generated change.
+AI tools listed here are potential tools contributors can use; they are **not being represented as actual GitHub contributors** unless they make a real, accepted contribution. Human maintainers should review and approve every AI-generated change.
 
 ## Automated development workflow
 
