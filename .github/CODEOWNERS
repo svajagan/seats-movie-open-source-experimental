@@ -1,0 +1,7 @@
+# Owner review required for the public demo identity and original-site link.
+/index.html @svajagan
+/styles.css @svajagan
+/AGENTS.md @svajagan
+/README.md @svajagan
+/.github/workflows/quality.yml @svajagan
+/.github/CODEOWNERS @svajagan
