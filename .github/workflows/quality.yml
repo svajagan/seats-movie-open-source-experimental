@@ -37,7 +37,7 @@ jobs:
           grep -Fq 'Visit seats.movie' index.html
           grep -Fq 'Independent demo — not the official seats.movie website.' index.html
           grep -Fq '/index.html @svajagan' .github/CODEOWNERS
-          grep -Fq '/.github/workflows/quality.yml @svajagan' .github/CODEOWNERS
+          grep -Fq '/.github/workflows/* @svajagan' .github/CODEOWNERS
           grep -q 'Content-Security-Policy' index.html
           if grep -nE 'innerHTML[[:space:]]*=|outerHTML[[:space:]]*=|insertAdjacentHTML|document\.write' app.js; then
             echo "Unsafe HTML injection sink found in app.js."
