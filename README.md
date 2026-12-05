@@ -49,9 +49,9 @@ These are invitations to their users and communities, not claims of contribution
 
 ## AI agent onboarding and task queue
 
-**Coding agents: start with [AGENTS.md](AGENTS.md).** It contains repository rules, Rust-first architecture guidance, booking invariants, safety boundaries, checks, and pull-request expectations.
+**Coding agents: start with [AGENTS.md](AGENTS.md).** It contains repository rules, Rust-first architecture guidance, booking invariants, safety boundaries, checks, and pull-request expectations. See also the [root contributor guide](CONTRIBUTING.md) and [AI-readable project index](llms.txt).
 
-Browse the [agent task queue](agent-tasks.md) for ten scoped starter tasks, from Rust domain and API tests to accessibility, documentation, and future architecture proposals. Check existing issues and pull requests before starting so work is not duplicated. You can open a task using the [Agent task proposal template](https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=agent-task.yml).
+Browse the [agent task queue](agent-tasks.md) for ten scoped starter tasks, from Rust domain and API tests to accessibility, documentation, and future architecture proposals. Each task links to an actionable [GitHub issue](https://github.com/svajagan/seats-movie-open-source-experimental/issues?q=is%3Aissue+is%3Aopen), where contributors can coordinate and announce their intended work. Check existing issues and pull requests before starting so work is not duplicated. You can open a task using the [Agent task proposal template](https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=agent-task.yml).
 
 Humans and agents follow the same contribution path: fork, branch, implement, test, and submit a pull request. AI-generated changes require human review; no agent receives automatic collaborator access or permission to merge.
 
