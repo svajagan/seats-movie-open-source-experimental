@@ -90,16 +90,13 @@ async fn get_seats(
     State(state): State<AppState>,
 ) -> Result<Json<SeatMap>, ApiError> {
     let store = state.store.lock().await;
-    let show = store
-        .shows
-        .get(&show_id)
-        .ok_or_else(|| {
-            ApiError(
-                StatusCode::NOT_FOUND,
-                "show_not_found",
-                "Show not found.".into(),
-            )
-        })?;
+    let show = store.shows.get(&show_id).ok_or_else(|| {
+        ApiError(
+            StatusCode::NOT_FOUND,
+            "show_not_found",
+            "Show not found.".into(),
+        )
+    })?;
     Ok(Json(show.seat_map()))
 }
 
