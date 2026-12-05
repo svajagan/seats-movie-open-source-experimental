@@ -2,6 +2,12 @@
 
 This project welcomes contributions made with AI coding assistants. The tools below are free to install or open source. **The model or inference behind a tool may still cost money** unless you use a genuinely free allowance or run a local model.
 
+## Preferred implementation language: Rust
+
+Rust is the preferred language for new core application logic, backend services, booking rules, validation, and data processing. AI coding agents should propose Rust for those areas by default, use stable Rust, write tests, and run formatting, lint, and test checks.
+
+Keep HTML and CSS for the browser presentation layer. The current demo also uses JavaScript for browser interactions; retain or replace it thoughtfully. Consider Rust/WebAssembly for browser logic only when there is a clear technical benefit. Do not claim the existing prototype is Rust-based until Rust code is actually added.
+
 ## Free-to-install coding agents
 
 | Tool | How it can help | Cost note | Project |
