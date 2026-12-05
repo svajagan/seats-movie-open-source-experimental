@@ -14,6 +14,7 @@ rows.forEach((row, rowIndex) => {
     seat.textContent = id;
     seat.setAttribute("aria-label", "Seat " + id + (occupied.has(id) ? ", occupied" : ""));
     seat.disabled = occupied.has(id);
+    seat.setAttribute("aria-pressed", "false");
     seat.addEventListener("click", () => {
       if (selectedSeats.has(id)) selectedSeats.delete(id);
       else selectedSeats.add(id);
