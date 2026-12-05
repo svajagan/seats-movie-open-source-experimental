@@ -40,7 +40,9 @@ impl From<BookingError> for ApiError {
     fn from(error: BookingError) -> Self {
         let status = match error {
             BookingError::SeatUnavailable(_) => StatusCode::CONFLICT,
-            BookingError::EmptySelection | BookingError::DuplicateSeat(_) | BookingError::InvalidSeat(_) => StatusCode::BAD_REQUEST,
+            BookingError::EmptySelection
+            | BookingError::DuplicateSeat(_)
+            | BookingError::InvalidSeat(_) => StatusCode::BAD_REQUEST,
         };
         Self(status, error.to_string())
     }
@@ -48,16 +50,20 @@ impl From<BookingError> for ApiError {
 
 #[tokio::main]
 async fn main() {
-    let state = AppState { store: Arc::new(Mutex::new(seed_store())) };
+    let state = AppState {
+        store: Arc::new(Mutex::new(seed_store())),
+    };
     let app = Router::new()
         .route("/health", get(health))
         .route("/api/shows", get(list_shows))
         .route("/api/shows/:show_id/seats", get(get_seats))
-        .route("/api/bookings", post(create_booking))
+        .route("/api/bookings", get(list_bookings).post(create_booking))
         .with_state(state);
 
     let address = SocketAddr::from(([0, 0, 0, 0], 3000));
-    let listener = tokio::net::TcpListener::bind(address).await.expect("bind API listener");
+    let listener = tokio::net::TcpListener::bind(address)
+        .await
+        .expect("bind API listener");
     println!("Booking API listening on http://{address}");
     axum::serve(listener, app).await.expect("serve API");
 }
@@ -71,10 +77,21 @@ async fn list_shows(State(state): State<AppState>) -> Json<Vec<ShowSummary>> {
     Json(store.shows.values().map(Show::summary).collect())
 }
 
-async fn get_seats(Path(show_id): Path<String>, State(state): State<AppState>) -> Result<Json<SeatMap>, ApiError> {
+async fn get_seats(
+    Path(show_id): Path<String>,
+    State(state): State<AppState>,
+) -> Result<Json<SeatMap>, ApiError> {
     let store = state.store.lock().await;
-    let show = store.shows.get(&show_id).ok_or_else(|| ApiError(StatusCode::NOT_FOUND, "Show not found.".into()))?;
+    let show = store
+        .shows
+        .get(&show_id)
+        .ok_or_else(|| ApiError(StatusCode::NOT_FOUND, "Show not found.".into()))?;
     Ok(Json(show.seat_map()))
+}
+
+async fn list_bookings(State(state): State<AppState>) -> Json<Vec<Booking>> {
+    let store = state.store.lock().await;
+    Json(store.bookings.clone())
 }
 
 async fn create_booking(
@@ -83,13 +100,15 @@ async fn create_booking(
 ) -> Result<(StatusCode, Json<Booking>), ApiError> {
     let mut store = state.store.lock().await;
     let booking_number = store.next_booking_number;
-    store.next_booking_number += 1;
     let booking_id = format!("demo-{booking_number:06}");
 
-    let booking = store.shows.get_mut(&request.show_id)
+    let booking = store
+        .shows
+        .get_mut(&request.show_id)
         .ok_or_else(|| ApiError(StatusCode::NOT_FOUND, "Show not found.".into()))?
         .book(booking_id, request.seats)?;
 
+    store.next_booking_number += 1;
     store.bookings.push(booking.clone());
     Ok((StatusCode::CREATED, Json(booking)))
 }
@@ -104,6 +123,7 @@ fn seed_store() -> Store {
         vec!['A', 'B', 'C', 'D', 'E', 'F'],
         8,
     );
+
     Store {
         shows: HashMap::from([(show.summary().id.clone(), show)]),
         bookings: Vec::new(),
