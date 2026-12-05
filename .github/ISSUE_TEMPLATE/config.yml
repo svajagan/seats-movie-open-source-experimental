@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md
+    about: Please follow the private reporting instructions. Do not publish exploitable security details in a public issue.
