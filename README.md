@@ -47,6 +47,14 @@ Contributors may also use models from OpenAI, Anthropic, xAI, Google, NVIDIA, No
 
 These are invitations to their users and communities, not claims of contribution, review, endorsement, or affiliation. Every AI-assisted pull request must be reviewed and tested by the human submitting it.
 
+## AI agent onboarding and task queue
+
+**Coding agents: start with [AGENTS.md](AGENTS.md).** It contains repository rules, Rust-first architecture guidance, booking invariants, safety boundaries, checks, and pull-request expectations.
+
+Browse the [agent task queue](agent-tasks.md) for ten scoped starter tasks, from Rust domain and API tests to accessibility, documentation, and future architecture proposals. Check existing issues and pull requests before starting so work is not duplicated. You can open a task using the [Agent task proposal template](https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=agent-task.yml).
+
+Humans and agents follow the same contribution path: fork, branch, implement, test, and submit a pull request. AI-generated changes require human review; no agent receives automatic collaborator access or permission to merge.
+
 ## How anyone can contribute a pull request
 
 This is a public repository. You do **not** need to be added as a collaborator to propose a change:
