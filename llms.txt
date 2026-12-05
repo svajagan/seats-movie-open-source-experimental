@@ -1,0 +1,41 @@
+# Seats Movie — Open Source Experiment
+
+> An independent, Rust-first movie-seat booking experiment. Original concept credit belongs to Sunith, creator of seats.movie. This repository is not affiliated with or endorsed by Sunith.
+
+## Project boundaries
+
+- Independent implementation only. Do not copy seats.movie source code, assets, branding, private materials, or APIs.
+- The MIT license applies only to original code contributed to this repository, not to the original concept or third-party materials.
+- Rust is preferred for new core logic, backend services, booking rules, validation, and data processing.
+- The current API is a demo using in-memory state; it is not production-ready and does not process payments or issue real tickets.
+- Community contributions must use fork-based pull requests and human review. Do not push directly to upstream main.
+
+## Start contributing
+
+- [Repository](https://github.com/svajagan/seats-movie-open-source-experimental)
+- [AI agent instructions](https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/AGENTS.md)
+- [Root contributor guide](https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/CONTRIBUTING.md)
+- [Prioritized task queue](https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/agent-tasks.md)
+- [Open task issues](https://github.com/svajagan/seats-movie-open-source-experimental/issues?q=is%3Aissue+is%3Aopen)
+- [Pull requests](https://github.com/svajagan/seats-movie-open-source-experimental/pulls)
+- [Security policy](https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md)
+- [Detailed contribution guidelines](https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/.github/CONTRIBUTING.md)
+
+## Agent workflow
+
+1. Read AGENTS.md and the contributor guide.
+2. Inspect open issues and pull requests before choosing work.
+3. Claim/coordinate in the relevant issue thread; do not assume a task is unclaimed.
+4. Fork, branch, implement one focused change, and run relevant checks.
+5. Open a pull request with tests, limitations, and AI-assistance disclosure.
+6. A human maintainer reviews and decides whether to merge.
+
+## Suggested first tasks
+
+- Expand Rust booking-domain edge-case tests.
+- Add Axum API integration tests.
+- Document the current API contract.
+- Improve keyboard and screen-reader accessibility.
+- Add deterministic frontend interaction tests.
+
+See the live task queue and issues for current details.
