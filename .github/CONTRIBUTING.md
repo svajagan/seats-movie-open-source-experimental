@@ -1,6 +1,18 @@
 # Contributing
 
-Thank you for helping with this independent movie-seat booking experiment.
+Thank you for helping with this independent movie-seat booking experiment. **Contributions are welcome from everyone**, regardless of experience, location, employer, or whether you use AI coding tools.
+
+## How to submit a pull request
+
+This repository is public and accepts community contributions through pull requests. You do not need write access to the upstream repository.
+
+1. Fork `svajagan/seats-movie-open-source-experimental` on GitHub.
+2. Create a descriptive branch in your fork.
+3. Make a focused change and test it.
+4. Push the branch to your fork.
+5. Open a pull request targeting the upstream `main` branch and explain the problem and solution.
+
+Please do not request direct write access just to submit a change. Maintainers review and merge pull requests; contributors cannot bypass review or push directly to the upstream default branch. Be respectful in reviews and discussions.
 
 ## Important attribution
 
@@ -25,6 +37,7 @@ The original idea and concept belong to **Sunith**, creator of [seats.movie](htt
 - Add tests and improve maintainability.
 - Improve documentation and developer experience.
 - Suggest small, focused product improvements.
+- Review open pull requests and report reproducible bugs.
 
 ## AI-assisted pull requests
 
@@ -37,7 +50,7 @@ AI-assisted contributions are welcome. Please:
 5. Remove generated code that is unnecessary, insecure, inaccessible, or inconsistent.
 6. Do not include secrets, personal data, or proprietary materials.
 
-AI tools are not automatically GitHub contributors. Credit the human account that submits the change and mention AI assistance transparently.
+AI tools are assistants, not legal authors or GitHub account owners. Credit the human account that submits the change and mention AI assistance transparently.
 
 ## Clean-room rule
 
