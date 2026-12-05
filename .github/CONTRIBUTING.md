@@ -12,38 +12,51 @@ This repository is public and accepts community contributions through pull reque
 4. Push the branch to your fork.
 5. Open a pull request targeting the upstream `main` branch and explain the problem and solution.
 
-Please do not request direct write access just to submit a change. Maintainers review and merge pull requests; contributors cannot bypass review or push directly to the upstream default branch. Be respectful in reviews and discussions.
+Please do not request direct write access just to submit a change. Maintainers review and merge pull requests; contributors cannot bypass review or push directly to the upstream default branch.
 
 ## Important attribution
 
 The original idea and concept belong to **Sunith**, creator of [seats.movie](https://seats.movie/). This project does not claim ownership of that idea and is not the official seats.movie project. Preserve this attribution in documentation and public descriptions.
 
-## Preferred language: Rust
+## Rust-first development
 
-**Rust is the preferred language for new application logic and services.** When adding backend services, business rules, booking logic, validation, data processing, or other core functionality, choose Rust by default.
+**Rust is the foundation for core application logic and backend services.** The workspace contains:
+
+- `crates/booking-domain` — framework-independent booking rules and validation.
+- `crates/booking-api` — HTTP API built with Axum.
+- Browser presentation may use HTML, CSS, and JavaScript. Keep business rules and authoritative booking validation in Rust.
+
+Development standards:
 
 - Prefer stable Rust and idiomatic, safe code.
-- Keep unsafe Rust out of the project unless essential; document and review any unsafe block carefully.
-- Use rustfmt formatting and keep clippy warnings at zero where practical.
+- Keep unsafe Rust out unless essential; document and review any unsafe block carefully.
+- Keep domain logic independent of HTTP frameworks.
+- Validate all requested seats before mutating inventory; multi-seat bookings must be all-or-nothing.
 - Add unit and integration tests for business-critical behavior.
 - Keep dependencies minimal and review their licenses, maintenance, and security advisories.
-- For browser interfaces, HTML and CSS remain appropriate. Use Rust compiled to WebAssembly for browser-side logic when it provides a clear benefit; do not force Rust into tasks where it makes the project harder to maintain.
-- The existing prototype uses plain HTML, CSS, and JavaScript. Do not claim it has been rewritten in Rust until a real Rust implementation is committed.
+- Use Rust compiled to WebAssembly only where it provides a clear benefit.
 
-## Instructions for coding agents
+## Local checks
 
-Read the repository-root [AGENTS.md](../AGENTS.md) before making changes. It explains project boundaries, Rust-first architecture, booking invariants, test requirements, task coordination, and pull-request expectations.
+From the repository root, run:
 
-Choose a bounded task from [agent-tasks.md](../agent-tasks.md), check for duplicate work, and coordinate in its issue before substantial implementation. The human submitting the PR is responsible for reviewing and testing the complete change.
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace --all-features
+cargo audit
+```
+
+For the API, run `cargo run -p booking-api`. The current server uses in-memory demo data and is not production-ready.
 
 ## Ways to contribute
 
-- Fix bugs or improve responsive layouts.
-- Improve keyboard navigation, screen-reader support, and accessibility.
-- Add tests and improve maintainability.
+- Improve booking-domain rules and test coverage.
+- Add durable persistence and transactional seat holds.
+- Improve API validation, error responses, and observability.
+- Improve responsive layouts and accessibility.
 - Improve documentation and developer experience.
-- Suggest small, focused product improvements.
-- Review open pull requests and report reproducible bugs.
+- Review pull requests and report reproducible bugs.
 
 ## AI-assisted pull requests
 
@@ -52,7 +65,7 @@ AI-assisted contributions are welcome. Please:
 1. Disclose the coding assistant and model used in the pull request description.
 2. Explain what the tool generated or changed.
 3. Review the complete diff yourself and test the result.
-4. Follow the Rust-first preference for new core logic and services.
+4. Follow the Rust-first architecture for core logic and services.
 5. Remove generated code that is unnecessary, insecure, inaccessible, or inconsistent.
 6. Do not include secrets, personal data, or proprietary materials.
 
@@ -60,13 +73,13 @@ AI tools are assistants, not legal authors or GitHub account owners. Credit the 
 
 ## Clean-room rule
 
-Do not copy or request copies of seats.movie source code, images, branding, private assets, or APIs. Build original implementation code and use original or properly licensed assets only.
+Do not copy or request copies of seats.movie source code, images, branding, private assets, or APIs. Build an original implementation and use original or properly licensed assets only.
 
 ## Before submitting
 
 - Keep changes focused.
 - Run the applicable CI checks.
-- For Rust changes, run cargo fmt --all -- --check, cargo clippy --workspace --all-targets --all-features -- -D warnings, and cargo test --workspace --all-features.
-- Test the interface in a browser at desktop and mobile widths.
+- Test the API and domain rules.
+- Test the interface at desktop and mobile widths.
 - Check that seat selection, totals, and demo confirmation still work.
 - Update documentation when behavior changes.

@@ -40,10 +40,10 @@ This is a starting queue of bounded tasks for contributors and coding agents. It
 - **Goal:** Add lightweight automated tests for seat selection, price totals, and demo booking confirmation.
 - **Acceptance:** Tests run in CI, are deterministic, and do not require paid services or real user data.
 
-### [TASK-007: Add API request validation and consistent error payloads](https://github.com/svajagan/seats-movie-open-source-experimental/issues/14)
-- **Area:** Rust / API
-- **Goal:** Make malformed requests return predictable, documented JSON errors.
-- **Acceptance:** Validation is covered by tests; internal errors do not leak secrets or implementation details.
+### [TASK-007: Add API integration tests for validation and error payloads](https://github.com/svajagan/seats-movie-open-source-experimental/issues/14)
+- **Area:** Rust / API / tests
+- **Goal:** Add regression tests for the bounded request validation and structured error responses implemented in the Rust API.
+- **Acceptance:** Tests cover malformed JSON, oversized bodies, invalid show IDs, too many or oversized seat IDs, empty selections, duplicate seats, unknown seats, and unavailable seats; assert status codes and stable JSON error codes. Tests run without external services.
 
 ## Priority 2 — future design proposals (issue first)
 
