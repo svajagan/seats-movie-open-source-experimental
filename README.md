@@ -2,11 +2,15 @@
 
 **An open-source, Rust-first movie and event seat-booking engine** focused on correct seat selection, atomic bookings, and concurrency-safe inventory updates.
 
-[**Try the live browser demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [Source code](https://github.com/svajagan/seats-movie-open-source-experimental) · [Issues](https://github.com/svajagan/seats-movie-open-source-experimental/issues)
+[**Try the independent demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [**Visit the original seats.movie website**](https://seats.movie/) · [Source code](https://github.com/svajagan/seats-movie-open-source-experimental) · [Issues](https://github.com/svajagan/seats-movie-open-source-experimental/issues)
 
 ![Seats Movie booking interface preview](assets/seats-demo.svg)
 
 > The preview is the browser interface. The GitHub Pages deployment hosts the static frontend; the Rust API must be deployed separately and connected through a same-origin reverse proxy before live booking requests are available.
+
+## Important distinction
+
+This is an independent open-source engineering demo, **not the official seats.movie website or product**. It is not affiliated with or endorsed by Sunith or seats.movie. The demo includes a prominent link to [visit the original seats.movie website](https://seats.movie/). That destination is intentionally a normal external link; visitors are not redirected automatically.
 
 ## What it is
 
