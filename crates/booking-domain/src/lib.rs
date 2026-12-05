@@ -89,12 +89,19 @@ impl Show {
     }
 
     pub fn seat_map(&self) -> SeatMap {
-        let seats = self.all_seat_ids().into_iter().map(|id| SeatStatus {
-            available: !self.booked_seats.contains(&id),
-            id,
-        }).collect();
+        let seats = self
+            .all_seat_ids()
+            .into_iter()
+            .map(|id| SeatStatus {
+                available: !self.booked_seats.contains(&id),
+                id,
+            })
+            .collect();
 
-        SeatMap { show_id: self.summary.id.clone(), seats }
+        SeatMap {
+            show_id: self.summary.id.clone(),
+            seats,
+        }
     }
 
     pub fn book(
@@ -135,8 +142,11 @@ impl Show {
     }
 
     fn all_seat_ids(&self) -> Vec<String> {
-        self.rows.iter()
-            .flat_map(|row| (1..=self.seats_per_row).map(move |number| format!("{row}{number}")))
+        self.rows
+            .iter()
+            .flat_map(|row| {
+                (1..=self.seats_per_row).map(move |number| format!("{row}{number}"))
+            })
             .collect()
     }
 }
@@ -146,41 +156,79 @@ mod tests {
     use super::*;
 
     fn sample_show() -> Show {
-        Show::new("show-1", "Sample Film", "Sample Theatre", "2026-12-14T10:30:00+05:30", 180, vec!['A', 'B'], 4)
+        Show::new(
+            "show-1",
+            "Sample Film",
+            "Sample Theatre",
+            "2026-12-14T10:30:00+05:30",
+            180,
+            vec!['A', 'B'],
+            4,
+        )
     }
 
     #[test]
     fn books_seats_and_calculates_total() {
         let mut show = sample_show();
-        let booking = show.book("booking-1", vec!["A1".into(), "A2".into()]).unwrap();
+        let booking = show
+            .book("booking-1", vec!["A1".into(), "A2".into()])
+            .unwrap();
         assert_eq!(booking.total_price_inr, 360);
         assert_eq!(booking.seats, vec!["A1", "A2"]);
-        assert!(!show.seat_map().seats.iter().find(|seat| seat.id == "A1").unwrap().available);
+        assert!(
+            !show
+                .seat_map()
+                .seats
+                .iter()
+                .find(|seat| seat.id == "A1")
+                .unwrap()
+                .available
+        );
     }
 
     #[test]
     fn rejects_empty_selection() {
         let mut show = sample_show();
-        assert_eq!(show.book("booking-1", vec![]).unwrap_err(), BookingError::EmptySelection);
+        assert_eq!(
+            show.book("booking-1", vec![]).unwrap_err(),
+            BookingError::EmptySelection
+        );
     }
 
     #[test]
     fn rejects_duplicate_seats_without_partial_booking() {
         let mut show = sample_show();
-        assert_eq!(show.book("booking-1", vec!["A1".into(), "A1".into()]).unwrap_err(), BookingError::DuplicateSeat("A1".into()));
-        assert!(show.seat_map().seats.iter().find(|seat| seat.id == "A1").unwrap().available);
+        assert_eq!(
+            show.book("booking-1", vec!["A1".into(), "A1".into()])
+                .unwrap_err(),
+            BookingError::DuplicateSeat("A1".into())
+        );
+        assert!(
+            show.seat_map()
+                .seats
+                .iter()
+                .find(|seat| seat.id == "A1")
+                .unwrap()
+                .available
+        );
     }
 
     #[test]
     fn rejects_invalid_seats() {
         let mut show = sample_show();
-        assert_eq!(show.book("booking-1", vec!["Z9".into()]).unwrap_err(), BookingError::InvalidSeat("Z9".into()));
+        assert_eq!(
+            show.book("booking-1", vec!["Z9".into()]).unwrap_err(),
+            BookingError::InvalidSeat("Z9".into())
+        );
     }
 
     #[test]
     fn rejects_already_booked_seats() {
         let mut show = sample_show();
         show.book("booking-1", vec!["A1".into()]).unwrap();
-        assert_eq!(show.book("booking-2", vec!["A1".into()]).unwrap_err(), BookingError::SeatUnavailable("A1".into()));
+        assert_eq!(
+            show.book("booking-2", vec!["A1".into()]).unwrap_err(),
+            BookingError::SeatUnavailable("A1".into())
+        );
     }
 }
