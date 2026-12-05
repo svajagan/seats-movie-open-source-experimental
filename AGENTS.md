@@ -32,5 +32,11 @@ cargo audit
 
 For browser changes, run `node --check app.js`, test keyboard operation and responsive layouts, and inspect the browser console. Do not claim checks passed unless they ran successfully.
 
+## Protected website identity and outbound link
+- The Pages site must clearly identify itself as an independent, unofficial demo.
+- Preserve the visible, user-initiated link to the original website at `https://seats.movie/` and its honest label. Do not replace it with an automatic redirect, tracking redirect, affiliate link, or a different destination.
+- Do not remove or weaken the non-affiliation notice or Sunith attribution.
+- Changes to `index.html`, the website identity notice, or this outbound link require explicit review from `@svajagan` under `.github/CODEOWNERS`. Do not modify these protected files to bypass review.
+
 ## Scope and safety
 Do not add real payments, real ticket issuance, personal data collection, secrets, or production deployment features without maintainer-approved design. Treat generated code as untrusted. Use least-privilege credentials and human review before merging or deploying.
