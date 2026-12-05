@@ -17,6 +17,12 @@ Please direct credit for the original concept to Sunith. The MIT license in this
 - Demo-only booking confirmation
 - No payment processing or real ticket issuance
 
+## Preferred language: Rust
+
+Rust is preferred for new core application logic, backend services, booking rules, validation, and data processing. HTML and CSS remain suitable for the browser presentation layer. Consider Rust/WebAssembly for browser-side logic when it offers a clear benefit. The current prototype is still HTML, CSS, and JavaScript; it has not yet been rewritten in Rust.
+
+See [contribution guidelines](.github/CONTRIBUTING.md) for Rust standards and required checks.
+
 ## AI-assisted development
 
 AI coding tools are welcome to help with implementation, testing, documentation, accessibility, and bug fixes. See [AI contributors and tools](AI_CONTRIBUTORS.md) for free-to-install coding agents and how to contribute responsibly.
@@ -25,11 +31,12 @@ AI tools listed there are potential tools contributors can use; they are **not b
 
 ## Automated development workflow
 
-Every pull request and push to `main` runs:
+Pull requests and pushes to `main` run:
 
 - **Static checks:** JavaScript syntax, required project files, local asset references, and the Sunith attribution check.
 - **Secret scanning:** Gitleaks scans repository changes for accidentally committed credentials and tokens.
 - **CodeQL:** GitHub's static analysis checks JavaScript for security issues on pushes, pull requests, and a weekly schedule.
+- **Rust checks:** When a Cargo.toml exists, CI runs rustfmt, Clippy, the Rust test suite, and cargo-audit dependency vulnerability checks.
 - **Dependency maintenance:** Dependabot checks GitHub Actions dependencies weekly and opens update pull requests.
 
 Pull requests use a review checklist covering attribution, clean-room implementation, testing, accessibility, secrets, and disclosure of AI assistance. See [SECURITY.md](SECURITY.md) and [contribution guidelines](.github/CONTRIBUTING.md).
