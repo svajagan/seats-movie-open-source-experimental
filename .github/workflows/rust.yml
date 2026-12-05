@@ -17,23 +17,48 @@ jobs:
   rust-checks:
     name: Format, lint, test, and audit Rust
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('**/Cargo.toml') != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Detect Rust workspace
+        id: detect
+        shell: bash
+        run: |
+          if find . -name Cargo.toml -not -path './.git/*' -print -quit | grep -q .; then
+            echo "has_rust=true" >> "$GITHUB_OUTPUT"
+            echo "Rust workspace detected."
+          else
+            echo "has_rust=false" >> "$GITHUB_OUTPUT"
+            echo "No Cargo.toml found yet; Rust checks are not applicable to this prototype."
+          fi
+
       - name: Install stable Rust
+        if: steps.detect.outputs.has_rust == 'true'
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+
       - name: Cache Rust build
+        if: steps.detect.outputs.has_rust == 'true'
         uses: Swatinem/rust-cache@v2
+
       - name: Check formatting
+        if: steps.detect.outputs.has_rust == 'true'
         run: cargo fmt --all -- --check
+
       - name: Run Clippy
+        if: steps.detect.outputs.has_rust == 'true'
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
       - name: Run tests
+        if: steps.detect.outputs.has_rust == 'true'
         run: cargo test --workspace --all-features
+
       - name: Install cargo-audit
+        if: steps.detect.outputs.has_rust == 'true'
         run: cargo install cargo-audit --locked
+
       - name: Audit dependencies for known vulnerabilities
+        if: steps.detect.outputs.has_rust == 'true'
         run: cargo audit
