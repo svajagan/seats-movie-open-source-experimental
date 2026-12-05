@@ -80,7 +80,7 @@ async function loadShows() {
     byId("movieDate").textContent = formatDate(activeShow.starts_at);
     byId("showDate").textContent = formatDate(activeShow.starts_at);
     const date = new Date(activeShow.starts_at);
-    byId("showTime").innerHTML = "";
+    byId("showTime").replaceChildren();
     const title = document.createElement("strong");
     title.textContent = Number.isNaN(date.getTime()) ? activeShow.starts_at : new Intl.DateTimeFormat("en-IN", { timeStyle: "short" }).format(date);
     const subtitle = document.createElement("small");
