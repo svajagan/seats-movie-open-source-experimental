@@ -38,7 +38,7 @@ impl IntoResponse for ApiError {
 
 impl From<BookingError> for ApiError {
     fn from(error: BookingError) -> Self {
-        let status = match error {
+        let status = match &error {
             BookingError::SeatUnavailable(_) => StatusCode::CONFLICT,
             BookingError::EmptySelection
             | BookingError::DuplicateSeat(_)
