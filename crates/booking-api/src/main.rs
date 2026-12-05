@@ -93,7 +93,13 @@ async fn get_seats(
     let show = store
         .shows
         .get(&show_id)
-        .ok_or_else(|| ApiError(StatusCode::NOT_FOUND, "show_not_found", "Show not found.".into()))?;
+        .ok_or_else(|| {
+            ApiError(
+                StatusCode::NOT_FOUND,
+                "show_not_found",
+                "Show not found.".into(),
+            )
+        })?;
     Ok(Json(show.seat_map()))
 }
 
@@ -123,7 +129,13 @@ async fn create_booking(
     let booking = store
         .shows
         .get_mut(&request.show_id)
-        .ok_or_else(|| ApiError(StatusCode::NOT_FOUND, "show_not_found", "Show not found.".into()))?
+        .ok_or_else(|| {
+            ApiError(
+                StatusCode::NOT_FOUND,
+                "show_not_found",
+                "Show not found.".into(),
+            )
+        })?
         .book(booking_id, request.seats)?;
 
     store.next_booking_number += 1;
