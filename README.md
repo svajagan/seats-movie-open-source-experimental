@@ -1,12 +1,14 @@
 # Seats Movie — Open Source Experiment
 
-An independent, community-friendly movie-seat booking interface experiment.
+An independent technical experiment exploring a movie-seat booking interface.
 
-> This is an educational, clean-room project inspired by the general idea of online movie-seat selection. It is not the official **seats.movie** project and is not affiliated with or endorsed by its creator.
+## Original idea and ownership
 
-## Attribution
+**The original idea, concept, and creative direction belong to Sunith, the creator of [seats.movie](https://seats.movie/).** This repository acknowledges Sunith as the originator and does not claim ownership of his idea or original work.
 
-The original project that inspired this experiment is **seats.movie**, created by **Sunith**. Full credit for the original concept and inspiration belongs to Sunith. This repository is an independent implementation and does not copy the original project's source code, assets, branding, private materials, or APIs.
+This repository is a separate, independently written experiment. It is not the official seats.movie project and is not affiliated with or endorsed by Sunith. It does not copy seats.movie's source code, assets, branding, private materials, or APIs. The implementation here is a learning prototype; all movie titles, showtimes, seats, and prices are illustrative demo data.
+
+Please direct credit for the original concept to Sunith. The MIT license in this repository applies only to original code contributed to this repository; it does not license Sunith's idea, seats.movie, or any third-party materials.
 
 ## What this demo includes
 
@@ -15,7 +17,11 @@ The original project that inspired this experiment is **seats.movie**, created b
 - Demo-only booking confirmation
 - No payment processing or real ticket issuance
 
-All movie titles, showtimes, seats, and prices in the prototype are illustrative demo data.
+## AI-assisted development
+
+AI coding tools are welcome to help with implementation, testing, documentation, accessibility, and bug fixes. See [AI contributors and tools](AI_CONTRIBUTORS.md) for free-to-install coding agents and how to contribute responsibly.
+
+AI tools listed there are potential tools contributors can use; they are **not being represented as actual GitHub contributors** unless they make a real, accepted contribution. Human maintainers should review and approve every AI-generated change.
 
 ## Run locally
 
@@ -27,4 +33,4 @@ The included GitHub Actions workflow publishes the repository root to GitHub Pag
 
 ## License
 
-Original code in this repository is released under the MIT License. The license does not grant rights to third-party names, trademarks, or materials.
+Original code in this repository is released under the MIT License. This license does not grant rights to seats.movie, Sunith's original idea or work, third-party names, trademarks, or materials.
