@@ -1,0 +1,61 @@
+name: Agent task proposal
+description: Propose a bounded task for a human or AI coding agent
+title: "[Task]: "
+labels: ["help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the README, AGENTS.md, agent-tasks.md, open issues, and pull requests first. Keep the task independent of seats.movie source, assets, branding, private materials, and APIs.
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID (if from agent-tasks.md)
+      placeholder: TASK-001
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What should be improved, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+      description: Describe the smallest useful change and likely files.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes and tests.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Rust domain
+        - Rust API
+        - Frontend
+        - Accessibility
+        - Tests and CI
+        - Documentation
+        - Security
+        - Architecture proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: safeguards
+    attributes:
+      label: Project safeguards
+      options:
+        - label: I will preserve Sunith's attribution and implement independently.
+          required: true
+        - label: I will not add real payments, ticket issuance, or production claims.
+          required: true
+        - label: I understand contributions go through fork-based pull requests and human review.
+          required: true
