@@ -144,9 +144,7 @@ impl Show {
     fn all_seat_ids(&self) -> Vec<String> {
         self.rows
             .iter()
-            .flat_map(|row| {
-                (1..=self.seats_per_row).map(move |number| format!("{row}{number}"))
-            })
+            .flat_map(|row| (1..=self.seats_per_row).map(move |number| format!("{row}{number}")))
             .collect()
     }
 }
