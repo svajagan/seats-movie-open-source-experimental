@@ -10,8 +10,8 @@ body:
   - type: input
     id: task_id
     attributes:
-      label: Task ID (if from agent-tasks.md)
-      placeholder: TASK-001
+      label: Related issue number (if any)
+      placeholder: "#8"
   - type: textarea
     id: problem
     attributes:

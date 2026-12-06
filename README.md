@@ -1,12 +1,21 @@
-# Seats Movie — open-source seat-booking engine
+# Seats Movie — open-source movie seat booking in Rust
 
-**An open-source, Rust-first movie and event seat-booking engine** focused on correct seat selection, atomic bookings, and concurrency-safe inventory updates.
+Try a 48-seat cinema map, find two seats together and compare showtimes. The browser simulation works without a backend. The separate Rust and Axum API demonstrates server-side seat validation and all-or-nothing bookings.
 
-[**Try the independent demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [**Visit the original seats.movie website**](https://seats.movie/) · [Source code](https://github.com/svajagan/seats-movie-open-source-experimental) · [Issues](https://github.com/svajagan/seats-movie-open-source-experimental/issues)
+[**Try the demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [**Find a contribution**](agent-tasks.md) · [**Open issues**](https://github.com/svajagan/seats-movie-open-source-experimental/issues) · [**Visit the original seats.movie website**](https://seats.movie/)
 
-![Seats Movie booking interface preview](assets/seats-demo.svg)
+![Seats Movie interactive demo with a cinema seat map](assets/seats-demo.png)
 
-> The preview is the browser interface. The GitHub Pages deployment hosts the static frontend; the Rust API must be deployed separately and connected through a same-origin reverse proxy before live booking requests are available.
+## Your first contribution
+
+You can start without installing Rust or using an AI tool.
+
+- **Test the interface** with a keyboard or screen reader and share [accessibility findings](https://github.com/svajagan/seats-movie-open-source-experimental/issues/12).
+- **Write documentation** by verifying an [API example](https://github.com/svajagan/seats-movie-open-source-experimental/issues/10).
+- **Write Rust tests** for [partial booking failures](https://github.com/svajagan/seats-movie-open-source-experimental/issues/8).
+- **Work with an AI agent** using a copyable brief from the [task board](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/) or the [Markdown task guide](agent-tasks.md). Review the diff yourself, run checks and disclose assistance.
+
+Check issue status and coordinate before starting. Read [AGENTS.md](AGENTS.md), [contribution instructions](.github/CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md).
 
 ## Important distinction
 
@@ -22,13 +31,34 @@ Seats Movie is an independent open-source implementation exploring the backend a
 
 - `crates/booking-domain` — framework-independent Rust booking rules, seat validation, availability, and price calculation.
 - `crates/booking-api` — Axum API for demo shows, seat maps, and booking creation.
-- `index.html`, `styles.css`, `app.js` — browser interface, configured to call the Rust API at the same origin.
+- `index.html`, `styles.css`, `app.js` — browser simulation, with an explicit mode for the same-origin API.
+- `contribute/` — task filters, issue links and copyable prompts. No account or AI service is required to browse.
 
 The API currently uses in-memory demo data and binds to `127.0.0.1:3000`. Its inventory resets on restart. It has no authentication, authorization, durable storage, rate limiting, production TLS configuration, payment processing, or real ticket issuance. It is not production-ready and must not be exposed publicly or used with personal/payment data.
 
-The browser can use the API when served from an origin that routes `/api` to the Rust service. GitHub Pages is static hosting and does not run Rust; use a reverse proxy or separate API deployment with an explicitly configured, secure integration before enabling public bookings.
-
 ## Run locally
+
+### Browser demo
+
+From the repository root, serve the files on loopback with Python 3.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the demo](http://127.0.0.1:8000/) or the [contributor guide](http://127.0.0.1:8000/contribute/). Choose a showtime and use the arrow keys to move across the seat map. Space or Enter toggles a seat. Confirmation updates only that showtime in the current tab. Reset or reload to restore the sample inventory. GitHub Pages uses this mode.
+
+Run the website checks with Node.js 22+ and no npm dependencies.
+
+```sh
+node --check app.js
+node --check contribute/tasks.js
+node --test
+```
+
+For a local Chrome layout and interaction check, run `node scripts/browser-smoke.mjs`. Set `CHROME_BIN` to your Chrome executable if it is not named `google-chrome`.
+
+### Rust API
 
 Install stable Rust with [rustup](https://rustup.rs/), then:
 
@@ -39,7 +69,9 @@ cargo test --workspace --all-features
 cargo run -p booking-api
 ```
 
-The API listens on `http://127.0.0.1:3000`.
+The API listens on `http://127.0.0.1:3000`. Try `curl http://127.0.0.1:3000/api/shows`. The API serves JSON only.
+
+To connect the interface, use a local same-origin server that serves the static files and forwards `/api/` to the loopback API. Open `/?mode=api` there. An explicit `booking-api-base` meta tag also opts into API mode. A plain Python file server has no proxy. API failures display an error and retry control, and never switch to simulated bookings.
 
 | Method | Endpoint | Purpose |
 |---|---|---|

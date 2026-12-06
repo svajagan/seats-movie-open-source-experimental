@@ -5,7 +5,8 @@ Build an independent, Rust-first movie and event seat-booking engine. The origin
 ## Architecture
 - `crates/booking-domain`: framework-independent booking rules and invariants.
 - `crates/booking-api`: Axum HTTP transport; keep handlers thin.
-- `index.html`, `styles.css`, `app.js`: browser client. It calls same-origin `/api`; Pages itself is static and cannot host Rust.
+- `index.html`, `styles.css`, `app.js`: browser client. Pages runs an explicit browser simulation. Only API mode calls same-origin `/api`. Never silently substitute simulated inventory after an API failure.
+- `contribute/` and [agent-tasks.md](agent-tasks.md) map contributors to GitHub issues. Check issue status before working.
 - Use stable, idiomatic Rust for core logic. Keep unsafe code out unless essential and justified; keep dependencies minimal.
 
 ## Booking invariants
@@ -30,7 +31,7 @@ cargo test --workspace --all-features
 cargo audit
 ```
 
-For browser changes, run `node --check app.js`, test keyboard operation and responsive layouts, and inspect the browser console. Do not claim checks passed unless they ran successfully.
+For browser changes, run `node --check app.js`, `node --check contribute/tasks.js` and `node --test` with Node.js 22+, test keyboard operation and responsive layouts, and inspect the browser console. Do not claim checks passed unless they ran successfully.
 
 ## Protected website identity and outbound link
 - The Pages site must clearly identify itself as an independent, unofficial demo.

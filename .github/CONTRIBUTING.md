@@ -2,6 +2,10 @@
 
 Thank you for helping with this independent movie-seat booking experiment. **Contributions are welcome from everyone**, regardless of experience, location, employer, or whether you use AI coding tools.
 
+## Find your first task
+
+Read [AGENTS.md](../AGENTS.md), [SECURITY.md](../SECURITY.md) and the [code of conduct](../CODE_OF_CONDUCT.md). Use the [task guide](../agent-tasks.md) or the [filterable board](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/). Check for overlapping pull requests and comment on the issue with your plan. A keyboard test report, verified setup correction or clearer example is a welcome contribution.
+
 ## How to submit a pull request
 
 This repository is public and accepts community contributions through pull requests. You do not need write access to the upstream repository.
@@ -38,7 +42,15 @@ Development standards:
 
 ## Local checks
 
-From the repository root, run:
+For the browser, follow the [local setup instructions](../README.md#run-locally). Use Node.js 22+ to run these checks without installing dependencies.
+
+```sh
+node --check app.js
+node --check contribute/tasks.js
+node --test
+```
+
+For the Rust workspace, run these commands from the repository root.
 
 ```bash
 cargo fmt --all -- --check
@@ -52,7 +64,7 @@ For the API, run `cargo run -p booking-api`. The current server uses in-memory d
 ## Ways to contribute
 
 - Improve booking-domain rules and test coverage.
-- Add durable persistence and transactional seat holds.
+- Propose storage or seat-hold designs for review before implementation.
 - Improve API validation, error responses, and observability.
 - Improve responsive layouts and accessibility.
 - Improve documentation and developer experience.

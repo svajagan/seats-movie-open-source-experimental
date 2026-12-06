@@ -5,3 +5,5 @@
 /README.md @svajagan
 /.github/workflows/* @svajagan
 /.github/CODEOWNERS @svajagan
+
+/contribute/index.html @svajagan
