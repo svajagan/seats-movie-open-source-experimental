@@ -137,3 +137,17 @@ test("API failure never falls back to simulated inventory, retry reconnects", as
   assert.equal(ui.seatMap.children.length, 8);
   assert.equal(ui.retry.hidden, true);
 });
+
+test("the static price guide matches all simulated showtimes and the pair example", () => {
+  const ui = client();
+  const guide = readFileSync("index.html", "utf8").split('id="seat-prices"')[1].split("</details>")[0];
+  for (const show of ui.showtimes.children) {
+    show.click();
+    ui.seatMap.children.find(seat => !seat.disabled).click();
+    assert.ok(guide.includes(ui.totalPrice.textContent + " at " + show.textContent));
+    if (show.textContent === "2:00 pm") {
+      ui.pair.click();
+      assert.ok(guide.includes("two seats at 2:00 pm total " + ui.totalPrice.textContent));
+    }
+  }
+});

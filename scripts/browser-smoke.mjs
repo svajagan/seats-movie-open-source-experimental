@@ -11,6 +11,7 @@ const files = new Map([
   ["/", ["index.html", "text/html"]],
   ["/contribute/", ["contribute/index.html", "text/html"]],
   ["/app.js", ["app.js", "text/javascript"]],
+  ["/contribute/ideas.js", ["contribute/ideas.js", "text/javascript"]],
   ["/contribute/tasks.js", ["contribute/tasks.js", "text/javascript"]],
   ["/styles.css", ["styles.css", "text/css"]],
   ["/assets/horizon.svg", ["assets/horizon.svg", "image/svg+xml"]],
@@ -36,6 +37,9 @@ function inspect() {
       doc.querySelector("#continueBtn").click();
       check(doc.querySelector("#apiStatus").textContent.includes("Simulation complete"), "Confirmation");
     } else {
+      check(!doc.querySelector("#ideaEditor").hidden, "Idea editor available");
+      doc.querySelector("#copyIdea").click();
+      check(doc.activeElement.id === "ideaText", "Empty idea focuses editor");
       doc.querySelector("#filters button:nth-child(2)").click();
       check(doc.querySelectorAll("article:not([hidden])").length === 2, "Documentation filter");
       doc.querySelector("article:not([hidden]) .brief").click();

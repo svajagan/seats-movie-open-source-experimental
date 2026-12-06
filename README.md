@@ -8,7 +8,7 @@ Try a 48-seat cinema map, find two seats together and compare showtimes. The bro
 
 ## Your first contribution
 
-You can start without installing Rust or using an AI tool.
+You can start without installing Rust or using an AI tool. [Share an idea](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/#ideas) from any device or [suggest a direction on GitHub](https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=idea.yml). Public GitHub discussions require a GitHub account.
 
 - **Test the interface** with a keyboard or screen reader and share [accessibility findings](https://github.com/svajagan/seats-movie-open-source-experimental/issues/12).
 - **Write documentation** by verifying an [API example](https://github.com/svajagan/seats-movie-open-source-experimental/issues/10).
@@ -109,6 +109,12 @@ AI tools such as Claude Code, Codex, Gemini CLI, Copilot, Cursor, OpenCode, Clin
 ## CI and security
 
 Pull requests and pushes to `main` run Rust formatting, Clippy, tests and dependency audit; JavaScript/static checks; Gitleaks secret scanning; and CodeQL for JavaScript and GitHub Actions. See [SECURITY.md](SECURITY.md) for reporting guidance and the current demo's security boundaries.
+
+## IndexNow notifications
+
+A push to this repository’s `main` with `[indexnow]` in the head commit message opts into a notification after Pages deploys. Use this tag when both public pages change. The read-only job checks the public verification file and both HTML pages against the deployed commit before sending their canonical URLs in one POST. The project-scoped `indexnow.txt` is a public ownership proof. Never put API credentials in this file.
+
+The Pages job log records the HTTP status. A 200 acknowledges receipt, while 202 means ownership validation is pending. Neither guarantees indexing. The tests use mocked responses and never contact IndexNow.
 
 ## License
 

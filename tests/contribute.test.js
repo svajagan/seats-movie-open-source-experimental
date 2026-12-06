@@ -62,3 +62,46 @@ test("missing clipboard API leaves the brief selected for manual copy", async ()
   assert.equal(nodes["#prompt"].selected, true);
   assert.match(nodes["#copied"].textContent, /Text selected/);
 });
+
+function editor(navigator = {}) {
+  const nodes = {};
+  for (const id of ["ideaEditor", "ideaText", "ideaStatus", "shareIdea", "copyIdea"]) {
+    nodes[id] = {
+      value: "", hidden: true,
+      addEventListener(type, listener) { this[type] = listener; },
+      focus() { this.focused = true; },
+      select() { this.selected = true; }
+    };
+  }
+  vm.runInNewContext(readFileSync("contribute/ideas.js", "utf8"), {
+    document: { querySelector: key => nodes[key.slice(1)] }, navigator
+  });
+  return nodes;
+}
+
+test("idea drafts work without GitHub, clipboard permissions or a sharing API", async () => {
+  const ui = editor();
+  assert.equal(ui.ideaEditor.hidden, false);
+  assert.equal(ui.shareIdea.hidden, true);
+  await ui.copyIdea.click();
+  assert.equal(ui.ideaText.focused, true);
+  ui.ideaText.value = "Make a high contrast seat map.";
+  await ui.copyIdea.click();
+  assert.equal(ui.ideaText.selected, true);
+  assert.match(ui.ideaStatus.textContent, /Text selected/);
+});
+
+test("sharing is user-initiated and cancelling preserves the draft", async () => {
+  let shared;
+  const ui = editor({ share: data => {
+    shared = data.text;
+    throw new DOMException("Cancelled", "AbortError");
+  } });
+  ui.ideaText.value = "Add Tamil labels";
+  assert.equal(shared, undefined);
+  assert.equal(ui.shareIdea.hidden, false);
+  await ui.shareIdea.click();
+  assert.match(shared, /Add Tamil labels/);
+  assert.equal(ui.ideaText.value, "Add Tamil labels");
+  assert.equal(ui.ideaStatus.textContent, "");
+});

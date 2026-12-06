@@ -71,6 +71,7 @@
       <div>
         <p class="eyebrow">Open source &nbsp; / &nbsp; Rust + Axum</p>
         <h1>Movie seat booking<span>.</span></h1>
+        <p>Seats Movie is an open-source cinema booking demo. Try a 48-seat map, compare three showtimes and find seats together without buying a ticket.</p>
       </div>
       <p class="mode" id="mode">Interactive demo</p>
     </div>
@@ -116,29 +117,37 @@
       <div>
         <p class="eyebrow">Community</p>
         <h2>Help build the booking engine</h2>
-        <p>Write your first test, check the map with a keyboard or improve the docs. Work on your own or with an AI coding agent.</p>
+        <p><a href="contribute/#ideas">Share an idea or suggest a direction</a>, test the map with a keyboard or improve the docs. You can contribute with or without an AI coding agent.</p>
       </div>
       <a class="cta" href="contribute/">Find a task →</a>
     </section>
     <section class="guide" aria-labelledby="about">
       <h2 id="about">Movie seat selection guide</h2>
-      <details open>
+      <details open id="seat-prices">
+        <summary>How much does a movie seat cost in the demo?</summary>
+        <p>The simulated price per seat is ₹180 at 10:30 am, ₹210 at 2:00 pm and ₹240 at 7:30 pm IST. For example, two seats at 2:00 pm total ₹420. These are sample prices for The Last Horizon.</p>
+      </details>
+      <details id="seat-availability">
+        <summary>How many seats can I select at once?</summary>
+        <p>You can select up to eight available seats per booking. Each showtime has its own seat map with six rows of eight. A crossed-out seat is already booked for that showtime.</p>
+      </details>
+      <details id="adjacent-seats">
         <summary>How do I find two movie seats together?</summary>
         <p>Row A is closest to the screen. The centre aisle separates seats 4 and 5. Choose a showtime, then use “Find two seats together” to highlight a free pair near the middle of the map on the same side of the aisle. You can change the selection before confirming.</p>
       </details>
-      <details>
+      <details id="keyboard">
         <summary>How do I choose a seat with the keyboard?</summary>
         <p>Tab to the seat map. Use the arrow keys to move past booked seats and press Space or Enter to select or deselect a seat. Tab again to reach confirmation once you’ve made a selection.</p>
       </details>
-      <details>
+      <details id="confirmation">
         <summary>What happens when I confirm a selection?</summary>
         <p>The browser demo marks the seats as booked for that showtime in this tab. Reset the demo or reload to start over. No payment is collected and no ticket is issued.</p>
       </details>
-      <details>
+      <details id="atomic-bookings">
         <summary>How does the Rust API prevent partial bookings?</summary>
         <p>Suppose you request A1 and A2 just after someone books A2. The Rust domain checks the whole request before changing inventory, so A1 stays free. The Axum service serializes bookings within one process and returns HTTP 409 for the conflict.</p>
       </details>
-      <details>
+      <details id="run-locally">
         <summary>Can I run the open-source engine locally?</summary>
         <p>Yes. Follow the <a href="https://github.com/svajagan/seats-movie-open-source-experimental#run-locally">local setup guide</a> to run the in-memory Rust API. The server validates seat availability and calculates totals in API mode. GitHub Pages runs only the browser simulation.</p>
       </details>
