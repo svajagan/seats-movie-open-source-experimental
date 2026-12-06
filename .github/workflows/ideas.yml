@@ -1,0 +1,33 @@
+name: Publish community ideas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ideas.yml'
+      - 'scripts/publish-ideas.mjs'
+
+permissions: {}
+concurrency:
+  group: community-idea-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.repository == 'svajagan/seats-movie-open-source-experimental' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Publish credited ideas and acknowledge delivery
+        run: node scripts/publish-ideas.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

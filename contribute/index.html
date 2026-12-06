@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111411">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://seats-movie-ideas.insightfulbottle32.chatgpt.site https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Contribute to Seats Movie | Rust, Web &amp; AI Agent Tasks</title>
   <meta name="description" content="Find a Rust, accessibility or documentation issue. Copy a scoped brief for your AI coding agent, run local checks and submit a human-reviewed pull request.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -47,6 +47,7 @@
   </script>
   <script src="tasks.js" defer></script>
   <script src="ideas.js" defer></script>
+  <script src="community.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -77,18 +78,38 @@
       <div>
         <p class="eyebrow">Community feedback</p>
         <h2 id="ideasTitle">Share an idea</h2>
-        <p>What would make Seats Movie more useful? Suggest a feature, describe a problem or tell us where the project should go next. No coding experience or GitHub account needed to write and share a draft.</p>
-        <p>Prefer a public discussion? <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=idea.yml">Post on GitHub</a> or <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues?q=is%3Aissue%20label%3Aenhancement">browse ideas</a>.</p>
+        <p>What would make Seats Movie more useful? Suggest a feature, describe a problem or tell us where the project should go next. You can submit here without a GitHub account or email address.</p>
+        <p>Ideas are queued for publication as public GitHub issues. We check the queue twice an hour. Your chosen name appears in the issue, and recent ideas appear below.</p>
+        <p>Already on GitHub? <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=idea.yml">Post on GitHub</a> or <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues?q=is%3Aissue%20label%3Aenhancement">browse ideas</a>.</p>
       </div>
       <div id="ideaEditor" hidden>
+        <label for="ideaName">Public display name or nickname</label>
+        <input id="ideaName" type="text" maxlength="40" autocomplete="off" placeholder="Choose your public credit" required>
+        <input id="website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" hidden>
         <label for="ideaText">Your idea or suggestion</label>
-        <textarea id="ideaText" rows="4" maxlength="800" placeholder="I’d like to find three seats together for my family…" aria-describedby="privacy"></textarea>
-        <p id="privacy">Keep personal and payment details out. Your draft stays here until you choose how to share it.</p>
+        <textarea id="ideaText" rows="4" minlength="12" maxlength="800" required placeholder="I’d like to find three seats together for my family…" aria-describedby="privacy"></textarea>
+        <p id="privacy">Use 12–800 characters. Leave out links, contact details, payment data and security reports.</p>
+        <label class="consent"><input type="checkbox" id="publicConsent"> I agree to publish my display name and idea on GitHub and this website.</label>
         <div class="idea-actions">
-          <button class="cta" type="button" id="shareIdea" hidden>Share via apps</button>
+          <button class="cta" type="button" id="sendIdea">Submit idea</button>
+          <button class="link" type="button" id="shareIdea" hidden>Share via apps</button>
           <button class="link" type="button" id="copyIdea">Copy idea</button>
         </div>
         <p role="status" id="ideaStatus"></p>
+      </div>
+    </section>
+    <section class="recognition" aria-label="Community recognition" id="community">
+      <div>
+        <h2>Top contributors</h2>
+        <p>Ranked by commits credited to public GitHub accounts. Bots are excluded.</p>
+        <ol id="contributors"></ol>
+        <a href="https://github.com/svajagan/seats-movie-open-source-experimental/graphs/contributors">All GitHub contributors</a>
+      </div>
+      <div>
+        <h2>Recent idea contributors</h2>
+        <p>Display names are chosen by visitors and are unverified. Open an idea to join the discussion.</p>
+        <ul id="credits"></ul>
+        <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues?q=is%3Aissue%20label%3Aenhancement">View ideas on GitHub</a>
       </div>
     </section>
     <section class="tasks" aria-labelledby="tasksTitle">

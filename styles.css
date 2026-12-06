@@ -232,3 +232,22 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 790px) {
   .ideas { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
 }
+#ideaName {
+  display: block;
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid #596553;
+  border-radius: 8px;
+  font: inherit;
+  padding: 11px;
+  width: 100%;
+  margin: 7px 0 15px;
+}
+.ideas .consent { display: flex; align-items: start; gap: 9px; margin-top: 14px; font-size: .9rem; font-weight: 400; }
+.consent input { width: 19px; height: 19px; flex-shrink: 0; accent-color: var(--accent); }
+.recognition { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 35px; margin: 36px 0 48px; }
+.recognition p, .recognition ol, .recognition ul { color: var(--muted); font-size: .94rem; margin: 12px 0; padding: 0; }
+.recognition li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.recognition li a { overflow-wrap: anywhere; font-weight: 600; }
+.recognition li span { white-space: nowrap; }
+@media (max-width: 790px) { .recognition { grid-template-columns: 1fr; } }
