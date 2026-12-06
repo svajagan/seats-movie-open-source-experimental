@@ -1,0 +1,36 @@
+name: Share an idea or suggest a direction
+description: Tell the community what would help you. No code or implementation plan required.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone can propose a change. Check existing ideas first and add your perspective if one matches.
+        This discussion is public. Leave out personal data, payment information and security details.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is the idea about?
+      options:
+        - Project direction or priorities
+        - Movie seat selection
+        - Accessibility or language
+        - New feature
+        - Contributor experience
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+      description: A sentence in your own words is enough.
+      placeholder: I would like to find three seats together for my family.
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Who would this help and how?
+      description: An example from your experience is welcome.

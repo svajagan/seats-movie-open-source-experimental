@@ -46,6 +46,7 @@
   }
   </script>
   <script src="tasks.js" defer></script>
+  <script src="ideas.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,10 +69,28 @@
       <div>
         <p class="eyebrow">Contributor guide &nbsp; / &nbsp; Seats Movie</p>
         <h1>Make your first contribution<span>.</span></h1>
-        <p>Choose a task, check the issue for existing work and share your plan before coding.</p>
+        <p>Anyone can <a href="#ideas">share an idea</a> for Seats Movie. To contribute code or documentation, choose a task and check for existing work before you start.</p>
       </div>
       <a class="cta" href="https://github.com/svajagan/seats-movie-open-source-experimental/issues">All issues ↗</a>
     </div>
+    <section class="ideas" id="ideas" aria-labelledby="ideasTitle">
+      <div>
+        <p class="eyebrow">Community feedback</p>
+        <h2 id="ideasTitle">Share an idea</h2>
+        <p>What would make Seats Movie more useful? Suggest a feature, describe a problem or tell us where the project should go next. No coding experience or GitHub account needed to write and share a draft.</p>
+        <p>Prefer a public discussion? <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues/new?template=idea.yml">Post on GitHub</a> or <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues?q=is%3Aissue%20label%3Aenhancement">browse ideas</a>.</p>
+      </div>
+      <div id="ideaEditor" hidden>
+        <label for="ideaText">Your idea or suggestion</label>
+        <textarea id="ideaText" rows="4" maxlength="800" placeholder="I’d like to find three seats together for my family…" aria-describedby="privacy"></textarea>
+        <p id="privacy">Keep personal and payment details out. Your draft stays here until you choose how to share it.</p>
+        <div class="idea-actions">
+          <button class="cta" type="button" id="shareIdea" hidden>Share via apps</button>
+          <button class="link" type="button" id="copyIdea">Copy idea</button>
+        </div>
+        <p role="status" id="ideaStatus"></p>
+      </div>
+    </section>
     <section class="tasks" aria-labelledby="tasksTitle">
       <h2 id="tasksTitle">Find a task</h2>
       <div id="filters" role="group" aria-label="Filter by area" hidden>
@@ -137,8 +156,9 @@
         <li><strong>Test your change.</strong> Run <code>node --test</code> for the website and the <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/AGENTS.md#required-rust-checks">Rust checks</a> for the workspace. Test keyboard and mobile layouts for UI changes.</li>
         <li><strong>Review and submit.</strong> Inspect the full diff, check licenses and remove private data. Open a pull request to <code>main</code> with the issue number, test results and any AI tool, model and work performed. A human must review the contribution.</li>
       </ol>
-      <h2>Working with AI agents</h2>
-      <p>Use the agent brief on a task card or read the <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/agent-tasks.md">task guide</a>. Any editor or coding assistant is welcome. Keep credentials out of prompts and verify generated code yourself. Report sensitive findings <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md">privately</a>.</p>
+      <h2 id="ai-agents">Can I contribute with an AI coding agent?</h2>
+      <p>Yes. Choose a task and select “Agent brief” to copy its scope, issue link and review instructions. You decide which assistant to use. Check the changes, run the tests and disclose the tool, model and work it performed in your pull request.</p>
+      <p>For a reusable prompt, read the <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/agent-tasks.md">task guide</a>. Keep credentials out of prompts. Report sensitive findings <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md">privately</a>.</p>
     </section>
   </main>
   <footer class="wrap">

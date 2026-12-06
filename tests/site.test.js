@@ -34,9 +34,11 @@ for (const dir of ["", "contribute/"]) {
     assert.match(html, /Content-Security-Policy/);
     assert.doesNotMatch(html, /http-equiv="refresh"|unsafe-inline/iu);
     for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-      if (ref.startsWith("https://") || ref.startsWith("#")) continue;
-      const file = join(dir, ref, ref.endsWith("/") ? "index.html" : "");
+      if (ref.startsWith("https://") || ref.startsWith("mailto:")) continue;
+      const [relative, fragment] = ref.split("#");
+      const file = join(dir, relative, !relative || relative.endsWith("/") ? "index.html" : "");
       assert.ok(statSync(file).isFile(), file);
+      if (fragment) assert.ok(readFileSync(file, "utf8").includes('id="' + fragment + '"'), ref);
     }
   });
 }

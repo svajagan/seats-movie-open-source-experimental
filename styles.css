@@ -211,3 +211,24 @@ code { overflow-wrap: anywhere; }
 }
 #pair { margin-top: 8px; text-align: left; }
 #pair:disabled { display: none; }
+.ideas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-bottom: 36px;
+  scroll-margin-top: 16px;
+}
+.ideas > div { min-width: 0; }
+.ideas h2, .ideas p:not(.eyebrow) { margin-top: 10px; }
+.ideas p:not(.eyebrow) { color: var(--muted); font-size: .94rem; }
+.ideas label { font-weight: 600; }
+.ideas textarea { margin: 8px 0 0; }
+.ideas #privacy, .ideas #ideaStatus { font-size: .83rem; }
+.idea-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px; }
+@media (max-width: 790px) {
+  .ideas { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+}
