@@ -1,6 +1,12 @@
 ## What changed?
 
+Related issue and acceptance criteria:
+
 Describe the change and the reason for it.
+
+## Verification
+
+List exact commands, results, skipped checks and remaining risks. For UI changes, include browser, viewport and keyboard evidence.
 
 ## Original idea attribution
 

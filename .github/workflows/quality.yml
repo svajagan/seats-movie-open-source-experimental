@@ -23,7 +23,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Check JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
+          node --check contribute/tasks.js
+      - name: Test seat selection, API handling and site metadata
+        run: node --test
+      - name: Check browser layouts and keyboard behavior in Chrome
+        run: node scripts/browser-smoke.mjs
       - name: Check required project files and local references
         run: |
           test -s index.html

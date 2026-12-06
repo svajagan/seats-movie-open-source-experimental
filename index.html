@@ -3,95 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10120f">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="An independent, open-source Rust movie seat-booking demo. Explore the prototype, or visit the original seats.movie website. Not affiliated with seats.movie.">
+  <meta name="theme-color" content="#111411">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Seats Movie | Movie Seat Booking Demo &amp; Seat Map</title>
+  <meta name="description" content="Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://svajagan.github.io/seats-movie-open-source-experimental/">
+  <link rel="icon" href="assets/seat.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seats Movie">
-  <meta property="og:title" content="Seats Movie — Open-source Rust seat-booking engine">
-  <meta property="og:description" content="An open-source Rust-first movie and event seat-booking engine focused on atomic reservations and reliable seat availability.">
+  <meta property="og:title" content="Seats Movie | Movie Seat Booking Demo &amp; Seat Map">
+  <meta property="og:description" content="Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.">
   <meta property="og:url" content="https://svajagan.github.io/seats-movie-open-source-experimental/">
-  <meta property="og:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.svg">
+  <meta property="og:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seats Movie open-source booking demo and a cinema seat map">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Seats Movie — Open-source Rust seat-booking engine">
-  <meta name="twitter:description" content="Independent open-source movie seat-booking demo. Not the official seats.movie website; visit the original site directly.">
-  <meta name="twitter:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.svg">
-  <title>Seats Movie — Open-source Rust movie &amp; event seat-booking engine</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content="Seats Movie | Movie Seat Booking Demo &amp; Seat Map">
+  <meta name="twitter:description" content="Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.">
+  <meta name="twitter:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.png">
+  <meta name="twitter:image:alt" content="Seats Movie open-source booking demo and a cinema seat map">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "Seats Movie",
-    "description": "Open-source Rust-first movie and event seat-booking engine focused on atomic seat reservations and server-side availability.",
+    "url": "https://svajagan.github.io/seats-movie-open-source-experimental/",
+    "description": "Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.",
+    "inLanguage": "en",
     "codeRepository": "https://github.com/svajagan/seats-movie-open-source-experimental",
-    "programmingLanguage": ["Rust", "JavaScript", "HTML", "CSS"],
-    "runtimePlatform": "Web browser",
-    "license": "https://opensource.org/license/mit",
-    "url": "https://svajagan.github.io/seats-movie-open-source-experimental/"
+    "programmingLanguage": [
+      "Rust",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "license": "https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/LICENSE",
+    "runtimePlatform": [
+      "Rust",
+      "Web browser"
+    ],
+    "discussionUrl": "https://github.com/svajagan/seats-movie-open-source-experimental/issues"
   }
   </script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Seats Movie home"><span class="brand-mark">s.</span><span>seats<span class="brand-dot">.</span></span></a>
-    <span class="experiment-tag">OPEN SOURCE · RUST</span>
-    <a class="github-link" href="https://github.com/svajagan/seats-movie-open-source-experimental" target="_blank" rel="noopener noreferrer">View source ↗</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./"><img src="assets/seat.svg" width="34" height="34" alt="">Seats Movie</a>
+      <a href="./" aria-current="page">Demo</a>
+      <a href="contribute/">Contribute</a>
+      <a class="source" href="https://github.com/svajagan/seats-movie-open-source-experimental">GitHub ↗</a>
+    </nav>
   </header>
-  <aside class="official-site-banner" aria-label="Independent demo notice">
-    <p><strong>Independent demo — not the official seats.movie website.</strong> This prototype is unaffiliated with the original website or its creator.</p>
-    <a class="official-site-link" href="https://seats.movie/" target="_blank" rel="noopener noreferrer" aria-label="Visit the original seats.movie website in a new tab">Visit seats.movie ↗</a>
+  <aside class="notice" aria-label="Independent demo notice">
+    <div class="wrap">
+      <p><strong>Independent demo — not the official seats.movie website.</strong> Unaffiliated with Sunith, creator of the original concept.</p>
+      <a href="https://seats.movie/" target="_blank" rel="noopener noreferrer" aria-label="Visit the original seats.movie website in a new tab">Visit seats.movie ↗</a>
+    </div>
   </aside>
-  <main class="shell">
-    <section class="intro">
-      <p class="eyebrow">OPEN-SOURCE MOVIE &amp; EVENT BOOKING ENGINE</p>
-      <h1>Make it a <em>movie</em> moment.</h1>
-      <p class="subhead">Explore a Rust-first seat-booking engine with server-validated availability and atomic reservations.</p>
-    </section>
-    <section class="booking-layout" aria-label="Movie booking demo">
-      <div class="movie-panel">
-        <div class="poster-wrap">
-          <div class="poster-art" role="img" aria-label="Abstract cinematic horizon artwork">
-            <div class="poster-sun"></div><div class="poster-horizon"></div>
-            <span class="poster-kicker">ONE LAST JOURNEY</span>
-            <strong>THE<br>LAST<br>HORIZON</strong>
-            <span class="poster-foot">A CINEMATIC EVENT</span>
-          </div>
-          <div class="movie-meta"><span class="rating">DEMO</span><span id="movieDate">Loading show…</span></div>
-        </div>
-        <div class="movie-copy">
-          <p class="eyebrow">NOW SHOWING · DEMO DATA</p>
-          <h2 id="movieTitle">Loading movie…</h2>
-          <p id="theatreName">Connecting to the booking API.</p>
-          <div class="format-pills"><span>RUST API</span><span>DEMO ONLY</span></div>
-        </div>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Open source &nbsp; / &nbsp; Rust + Axum</p>
+        <h1>Movie seat booking<span>.</span></h1>
       </div>
-      <div class="selection-panel">
-        <div class="step-heading"><div><span class="step-number">01</span><h2>Choose a show</h2></div><span class="date-label" id="showDate">API</span></div>
-        <div class="theatre"><span class="theatre-icon">⌂</span><div><strong id="showVenue">Booking API</strong><small>Server-provided demo show</small></div><span class="distance">Rust</span></div>
-        <div class="showtimes" role="group" aria-label="Showtime"><button class="time active" id="showTime" type="button" disabled><strong>Loading…</strong><small>From API</small></button></div>
-        <div class="step-heading seat-heading"><div><span class="step-number">02</span><h2>Pick your seats</h2></div><span class="seat-hint">TAP TO SELECT</span></div>
-        <div class="screen-wrap"><div class="screen"></div><span>SCREEN THIS WAY</span></div>
-        <div class="seat-map" id="seatMap" aria-label="Seat selection"></div>
-        <p id="apiStatus" class="demo-note" role="status" aria-live="polite">Connecting to booking API…</p>
-        <div class="legend"><span><i class="available"></i>Available</span><span><i class="selected"></i>Selected</span><span><i class="occupied"></i>Booked</span></div>
+      <p class="mode" id="mode">Interactive demo</p>
+    </div>
+    <noscript>Enable JavaScript for the seat map. You can still read about the engine and <a href="contribute/">find a contribution</a>.</noscript>
+    <section class="cinema" aria-label="Movie booking demo">
+      <article class="movie">
+        <div class="art">
+          <img src="assets/horizon.svg" width="800" height="500" alt="An explorer overlooking a winding river and a sunset on a distant planet">
+          <span>DEMO FILM &nbsp; / &nbsp; 01</span>
+        </div>
+        <div class="details">
+          <h2 id="movieTitle">The Last Horizon</h2>
+          <p id="venue">Grand Cinemas · Screen 1</p>
+          <fieldset id="times">
+            <legend id="showDate">Choose a showtime · IST</legend>
+            <div id="showtimes"></div>
+          </fieldset>
+          <p id="price"></p>
+          <button type="button" class="link" id="pair" disabled>Find two seats together →</button>
+        </div>
+      </article>
+      <section class="auditorium" aria-labelledby="seatsTitle">
+        <div class="map-heading">
+          <h2 id="seatsTitle">Pick your seats</h2>
+          <button type="button" class="link" id="reset" hidden>Reset demo</button>
+        </div>
+        <div class="screen" aria-hidden="true">Screen</div>
+        <div id="seatMap" role="group" aria-label="Seats, front row A nearest the screen" aria-describedby="keys"></div>
+        <p id="keys" class="sr-only">Use arrow keys to move between seats. Press Space or Enter to select up to eight.</p>
+        <div class="legend">
+          <span><i></i>Available</span><span><i class="selected"></i>Selected</span><span><i class="occupied"></i>Booked</span>
+        </div>
         <div class="summary">
-          <div><span class="summary-label">YOUR SELECTION</span><strong id="selectedSeats">No seats selected</strong></div>
-          <div class="total"><span class="summary-label">TOTAL</span><strong id="totalPrice">₹0</strong></div>
+          <div><small>Your seats</small><strong id="selectedSeats">None selected</strong></div>
+          <div><small>Total</small><strong id="totalPrice">₹0</strong></div>
+          <button type="button" class="cta" id="continueBtn" disabled>Confirm demo</button>
         </div>
-        <button class="continue-btn" id="continueBtn" disabled>Book demo seats <span>→</span></button>
-        <p class="demo-note">Demo only · No payment or real ticket booking</p>
+        <p id="apiStatus" role="status" aria-live="polite" aria-atomic="true">Demo only. No payments or real tickets.</p>
+        <button type="button" class="link" id="retry" hidden>Retry connection</button>
+      </section>
+    </section>
+    <section class="invitation">
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2>Help build the booking engine</h2>
+        <p>Write your first test, check the map with a keyboard or improve the docs. Work on your own or with an AI coding agent.</p>
       </div>
+      <a class="cta" href="contribute/">Find a task →</a>
+    </section>
+    <section class="guide" aria-labelledby="about">
+      <h2 id="about">Movie seat selection guide</h2>
+      <details open>
+        <summary>How do I find two movie seats together?</summary>
+        <p>Row A is closest to the screen. The centre aisle separates seats 4 and 5. Choose a showtime, then use “Find two seats together” to highlight a free pair near the middle of the map on the same side of the aisle. You can change the selection before confirming.</p>
+      </details>
+      <details>
+        <summary>How do I choose a seat with the keyboard?</summary>
+        <p>Tab to the seat map. Use the arrow keys to move past booked seats and press Space or Enter to select or deselect a seat. Tab again to reach confirmation once you’ve made a selection.</p>
+      </details>
+      <details>
+        <summary>What happens when I confirm a selection?</summary>
+        <p>The browser demo marks the seats as booked for that showtime in this tab. Reset the demo or reload to start over. No payment is collected and no ticket is issued.</p>
+      </details>
+      <details>
+        <summary>How does the Rust API prevent partial bookings?</summary>
+        <p>Suppose you request A1 and A2 just after someone books A2. The Rust domain checks the whole request before changing inventory, so A1 stays free. The Axum service serializes bookings within one process and returns HTTP 409 for the conflict.</p>
+      </details>
+      <details>
+        <summary>Can I run the open-source engine locally?</summary>
+        <p>Yes. Follow the <a href="https://github.com/svajagan/seats-movie-open-source-experimental#run-locally">local setup guide</a> to run the in-memory Rust API. The server validates seat availability and calculates totals in API mode. GitHub Pages runs only the browser simulation.</p>
+      </details>
     </section>
   </main>
-  <footer><span>Open-source Rust seat-booking engine</span><span>Independent implementation · Original concept credited to Sunith · <a href="https://github.com/svajagan/seats-movie-open-source-experimental" target="_blank" rel="noopener noreferrer">GitHub</a></span></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js" defer></script>
+  <footer class="wrap">
+    <p>Original concept by Sunith · Independent implementation</p>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/LICENSE">MIT license</a>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues">GitHub issues ↗</a>
+  </footer>
 </body>
 </html>

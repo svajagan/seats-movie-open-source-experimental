@@ -6,7 +6,7 @@ This repository contains a browser prototype and a separate Rust booking API dem
 
 The Rust API uses in-memory state and binds to `127.0.0.1` by default. It has no authentication, authorization, durable storage, rate limiting, production TLS configuration, payment processing, or real ticket issuance. Do not expose it to the public internet, connect it to real customer data, or use it for real bookings or payments.
 
-The demo API applies a request-body limit and basic booking-input bounds. These are defensive defaults, not a substitute for production controls. The browser prototype is not connected to the Rust API. Its static page applies a restrictive Content Security Policy and the current interaction code updates user-visible text with textContent rather than HTML parsing sinks; these are defense-in-depth measures, not a complete security guarantee. The policy permits the Google Fonts stylesheet and font hosts explicitly while blocking inline scripts, frames, plugins, and unapproved resource origins.
+The demo API applies a request-body limit and basic booking-input bounds. These are defensive defaults, not a substitute for production controls. The static preview keeps simulated selections in tab memory. Explicit API mode connects to the same-origin Rust API. Its static page applies a restrictive Content Security Policy and the current interaction code updates user-visible text with textContent rather than HTML parsing sinks; these are defense-in-depth measures, not a complete security guarantee. Both pages use local assets and restrict scripts, styles and network connections to the same origin. The contributor page formats prompts locally and copies them only when requested.
 
 ## Reporting a vulnerability
 

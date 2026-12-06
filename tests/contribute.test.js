@@ -1,0 +1,64 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const { readFileSync } = require("node:fs");
+
+function board(clipboard) {
+  const element = (textContent = "") => ({
+    textContent,
+    setAttribute(name, value) { this[name] = value; },
+    addEventListener(type, listener) { this[type] = listener; }
+  });
+  const filters = ["All", "Rust", "Docs"].map(element);
+  const cards = ["Rust", "Docs"].map((area, index) => {
+    const nodes = {
+      button: element(), h3: element(area + " task"), "h3 + p": element(area + " criteria"),
+      a: { href: "https://github.com/svajagan/seats-movie-open-source-experimental/issues/" + (index ? 10 : 8) }
+    };
+    return { dataset: { area }, querySelector: key => nodes[key], button: nodes.button };
+  });
+  const nodes = {
+    "#filters": { children: filters }, "#result": element(), "#copy": element(), "#close": element(),
+    "#briefTitle": element(), "#copied": element(),
+    "#prompt": { focus() {}, select() { this.selected = true; } },
+    dialog: { showModal() { this.open = true; }, close() { this.open = false; } }
+  };
+  vm.runInNewContext(readFileSync("contribute/tasks.js", "utf8"), {
+    document: { querySelector: key => nodes[key], querySelectorAll: () => cards },
+    navigator: { clipboard }
+  });
+  return { filters, cards, nodes };
+}
+
+test("filters announce results and restore all tasks", () => {
+  const { filters, cards, nodes } = board();
+  filters[1].click();
+  assert.equal(filters[1]["aria-pressed"], "true");
+  assert.equal(nodes["#result"].textContent, "1 task");
+  assert.equal(cards[1].hidden, true);
+  filters[0].click();
+  assert.equal(nodes["#result"].textContent, "2 tasks");
+  assert.equal(cards[1].hidden, false);
+});
+
+test("brief copies only on request and uses the chosen issue and criteria", async () => {
+  let copied;
+  const { cards, nodes } = board({ writeText: value => { copied = value; } });
+  cards[1].button.click();
+  assert.equal(nodes.dialog.open, true);
+  assert.equal(copied, undefined);
+  await nodes["#copy"].click();
+  assert.match(copied, /issues\/10/);
+  assert.match(copied, /Docs criteria/);
+  assert.match(copied, /human diff review/);
+  nodes["#close"].click();
+  assert.equal(nodes.dialog.open, false);
+});
+
+test("missing clipboard API leaves the brief selected for manual copy", async () => {
+  const { cards, nodes } = board();
+  cards[0].button.click();
+  await nodes["#copy"].click();
+  assert.equal(nodes["#prompt"].selected, true);
+  assert.match(nodes["#copied"].textContent, /Text selected/);
+});
