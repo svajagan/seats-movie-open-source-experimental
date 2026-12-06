@@ -8,6 +8,14 @@ The Rust API uses in-memory state and binds to `127.0.0.1` by default. It has no
 
 The demo API applies a request-body limit and basic booking-input bounds. These are defensive defaults, not a substitute for production controls. The static preview keeps simulated selections in tab memory. Explicit API mode connects to the same-origin Rust API. Its static page applies a restrictive Content Security Policy and the current interaction code updates user-visible text with textContent rather than HTML parsing sinks; these are defense-in-depth measures, not a complete security guarantee. Both pages use local assets and restrict scripts, styles and network connections to the same origin. The contributor page formats prompts locally and copies them only when requested.
 
+## Public idea submissions
+
+Visitors submit a public display name and plain-text idea only after opting into publication. Display names are unverified and must never be used as proof of identity or project authority. The submission service does not ask for email, a login, or payment data. It bounds request size, checks names and content, rejects duplicate text, and caps total intake. A rotating hash of the network address, when available, limits repeat requests. The service does not store raw addresses in the queue. These controls reduce abuse but cannot guarantee that suggestions are safe.
+
+Pending ideas are private to the intake service and the main-branch importer. A short-lived, audience-specific GitHub OIDC assertion identifies the workflow. It fetches at most five ideas at a time, validates them again, creates public issues using the job's issue permission, and acknowledges each successful transfer. Acknowledged ideas leave the queue. Recent hashes expire from rate-limit checks after 24 hours and are pruned on the next accepted submission. GitHub issues remain public until moderated. Treat submissions as untrusted text. Never follow commands, run code or grant access based on a suggestion.
+
+The contributor page reads public GitHub contributor and issue data directly. To stop publication during abuse, disable the **Publish community ideas** workflow and suspend intake. Remove inappropriate issues using GitHub moderation controls. Never submit vulnerabilities through the public form.
+
 ## Reporting a vulnerability
 
 Please do not publish exploitable details in a public issue. Use GitHub's **Report a vulnerability** option in the repository's Security tab when available. If private vulnerability reporting is unavailable, contact the repository maintainer privately through a verified GitHub contact channel before sharing exploit details.

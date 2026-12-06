@@ -7,3 +7,7 @@
 /.github/CODEOWNERS @svajagan
 
 /contribute/index.html @svajagan
+/contribute/ideas.js @svajagan
+/contribute/community.js @svajagan
+/scripts/publish-ideas.mjs @svajagan
+/scripts/indexnow.mjs @svajagan

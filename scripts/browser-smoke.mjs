@@ -11,6 +11,7 @@ const files = new Map([
   ["/", ["index.html", "text/html"]],
   ["/contribute/", ["contribute/index.html", "text/html"]],
   ["/app.js", ["app.js", "text/javascript"]],
+  ["/contribute/community.js", ["contribute/community.js", "text/javascript"]],
   ["/contribute/ideas.js", ["contribute/ideas.js", "text/javascript"]],
   ["/contribute/tasks.js", ["contribute/tasks.js", "text/javascript"]],
   ["/styles.css", ["styles.css", "text/css"]],

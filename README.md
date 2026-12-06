@@ -110,6 +110,12 @@ AI tools such as Claude Code, Codex, Gemini CLI, Copilot, Cursor, OpenCode, Clin
 
 Pull requests and pushes to `main` run Rust formatting, Clippy, tests and dependency audit; JavaScript/static checks; Gitleaks secret scanning; and CodeQL for JavaScript and GitHub Actions. See [SECURITY.md](SECURITY.md) for reporting guidance and the current demo's security boundaries.
 
+## Community recognition and ideas
+
+The [website form](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/#ideas) accepts a public nickname and suggestion without GitHub sign-in or email. Consent is required. Save the receipt prefix to find the published issue. The importer is scheduled at minutes 17 and 47 of each hour and can be run manually from Actions. Scheduling and queue delays are possible. A receipt confirms queuing only.
+
+[Top contributors](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/#community) lists up to five public GitHub accounts by commit count. Recent suggestions show their authors separately. Website names are self-reported and the GitHub Actions bot publishes on their behalf. See [security and moderation](SECURITY.md#public-idea-submissions).
+
 ## IndexNow notifications
 
 A push to this repository’s `main` with `[indexnow]` in the head commit message opts into a notification after Pages deploys. Use this tag when both public pages change. The read-only job checks the public verification file and both HTML pages against the deployed commit before sending their canonical URLs in one POST. The project-scoped `indexnow.txt` is a public ownership proof. Never put API credentials in this file.

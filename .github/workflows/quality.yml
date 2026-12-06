@@ -26,10 +26,16 @@ jobs:
         run: |
           node --check app.js
           node --check contribute/tasks.js
+          node --check contribute/ideas.js
+          node --check contribute/community.js
+          node --check scripts/publish-ideas.mjs
       - name: Test seat selection, API handling and site metadata
         run: node --test
       - name: Check browser layouts and keyboard behavior in Chrome
         run: node scripts/browser-smoke.mjs
+      - name: Verify form access and rejection of invalid and anonymous queue requests
+        if: github.repository == 'svajagan/seats-movie-open-source-experimental'
+        run: node scripts/check-intake.mjs
       - name: Check required project files and local references
         run: |
           test -s index.html

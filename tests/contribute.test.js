@@ -63,9 +63,9 @@ test("missing clipboard API leaves the brief selected for manual copy", async ()
   assert.match(nodes["#copied"].textContent, /Text selected/);
 });
 
-function editor(navigator = {}) {
+function editor(navigator = {}, fetch = null) {
   const nodes = {};
-  for (const id of ["ideaEditor", "ideaText", "ideaStatus", "shareIdea", "copyIdea"]) {
+  for (const id of ["ideaName", "sendIdea", "publicConsent", "website", "ideaEditor", "ideaText", "ideaStatus", "shareIdea", "copyIdea"]) {
     nodes[id] = {
       value: "", hidden: true,
       addEventListener(type, listener) { this[type] = listener; },
@@ -74,7 +74,7 @@ function editor(navigator = {}) {
     };
   }
   vm.runInNewContext(readFileSync("contribute/ideas.js", "utf8"), {
-    document: { querySelector: key => nodes[key.slice(1)] }, navigator
+    document: { querySelector: key => nodes[key.slice(1)] }, navigator, fetch, AbortSignal
   });
   return nodes;
 }
@@ -104,4 +104,27 @@ test("sharing is user-initiated and cancelling preserves the draft", async () =>
   assert.match(shared, /Add Tamil labels/);
   assert.equal(ui.ideaText.value, "Add Tamil labels");
   assert.equal(ui.ideaStatus.textContent, "");
+});
+
+test("public credit requires explicit consent, and only a receipt clears the draft", async () => {
+  let calls = 0;
+  const ui = editor({}, async (url, opts) => {
+    calls++;
+    assert.equal(url, "https://seats-movie-ideas.insightfulbottle32.chatgpt.site/ideas");
+    assert.equal(opts.credentials, "omit");
+    assert.equal(JSON.parse(opts.body).name, "Maya");
+    return calls === 1 ? Response.json({ error: "Please retry later" }, {status:429}) :
+      Response.json({id: "12345678-abcd-1234-1234-123456789012"}, {status:202});
+  });
+  ui.ideaName.value = "Maya";
+  ui.ideaText.value = "Add a family seat filter";
+  await ui.sendIdea.click();
+  assert.equal(calls,0);
+  ui.publicConsent.checked = true;
+  await ui.sendIdea.click();
+  assert.equal(ui.ideaText.value,"Add a family seat filter");
+  await ui.sendIdea.click();
+  assert.equal(ui.ideaText.value,"");
+  assert.match(ui.ideaStatus.textContent,/Queued.*12345678/);
+  assert.equal(ui.publicConsent.checked,false);
 });
