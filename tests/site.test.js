@@ -51,3 +51,25 @@ test("task cards link to documented issues and have agent briefs", () => {
   assert.equal(board.match(/class="link brief"/g).length, ids.length);
   for (const id of ids) assert.ok(guide.includes("/issues/" + id + ")"));
 });
+
+test("homepage provides answer-ready project facts and visible FAQ structured data", () => {
+  const homepage = readFileSync("index.html", "utf8");
+  const structuredData = [...homepage.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)]
+    .map((match) => JSON.parse(match[1]));
+  const sourceCode = structuredData.find((item) => item["@type"] === "SoftwareSourceCode");
+  const faq = structuredData.find((item) => item["@type"] === "FAQPage");
+
+  assert.ok(sourceCode);
+  assert.ok(sourceCode.keywords.includes("open-source movie seat booking"));
+  assert.ok(sourceCode.keywords.includes("Rust booking engine"));
+  assert.ok(faq);
+  assert.equal(faq.mainEntity.length, 4);
+  assert.match(homepage, /What is this movie seat booking demo\?/);
+  assert.match(homepage, /independent open-source software demo/);
+  assert.match(homepage, /not a production reservation system/);
+
+  for (const question of faq.mainEntity) {
+    assert.ok(homepage.includes(question.name), question.name);
+    assert.ok(homepage.includes(question.acceptedAnswer.text), question.name + " answer must be visible");
+  }
+});
