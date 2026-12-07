@@ -184,6 +184,52 @@ mod tests {
         );
     }
 
+    fn assert_seat_map_unchanged(show: &Show, before: &SeatMap) {
+        let after = show.seat_map();
+        assert_eq!(after.show_id, before.show_id);
+        assert_eq!(after.seats.len(), before.seats.len());
+        for (actual, expected) in after.seats.iter().zip(&before.seats) {
+            assert_eq!(actual.id, expected.id);
+            assert_eq!(actual.available, expected.available);
+        }
+    }
+
+    #[test]
+    fn rejects_empty_selection_without_changing_any_inventory() {
+        let mut show = sample_show();
+        let before = show.seat_map();
+        assert_eq!(
+            show.book("booking-empty", vec![]).unwrap_err(),
+            BookingError::EmptySelection
+        );
+        assert_seat_map_unchanged(&show, &before);
+    }
+
+    #[test]
+    fn rejects_mixed_valid_and_unknown_seats_without_partial_booking() {
+        let mut show = sample_show();
+        let before = show.seat_map();
+        assert_eq!(
+            show.book("booking-mixed", vec!["A1".into(), "Z9".into()])
+                .unwrap_err(),
+            BookingError::InvalidSeat("Z9".into())
+        );
+        assert_seat_map_unchanged(&show, &before);
+    }
+
+    #[test]
+    fn rejects_mixed_available_and_already_booked_seats_without_partial_booking() {
+        let mut show = sample_show();
+        show.book("booking-first", vec!["A1".into()]).unwrap();
+        let before = show.seat_map();
+        assert_eq!(
+            show.book("booking-mixed", vec!["A2".into(), "A1".into()])
+                .unwrap_err(),
+            BookingError::SeatUnavailable("A1".into())
+        );
+        assert_seat_map_unchanged(&show, &before);
+    }
+
     #[test]
     fn rejects_empty_selection() {
         let mut show = sample_show();
