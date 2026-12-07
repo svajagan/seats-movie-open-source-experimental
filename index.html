@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111411">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Seats Movie | Movie Seat Booking Demo &amp; Seat Map</title>
-  <meta name="description" content="Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.">
+  <title>Open-Source Movie Seat Booking Demo | Seats Movie</title>
+  <meta name="description" content="Try an independent open-source movie seat booking demo with a 48-seat cinema map, sample showtimes and a Rust/Axum API. No payments or real tickets.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://svajagan.github.io/seats-movie-open-source-experimental/">
   <link rel="icon" href="assets/seat.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seats Movie">
-  <meta property="og:title" content="Seats Movie | Movie Seat Booking Demo &amp; Seat Map">
-  <meta property="og:description" content="Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.">
+  <meta property="og:title" content="Open-Source Movie Seat Booking Demo | Seats Movie">
+  <meta property="og:description" content="Try an independent open-source movie seat booking demo with a 48-seat cinema map, sample showtimes and a Rust/Axum API. No payments or real tickets.">
   <meta property="og:url" content="https://svajagan.github.io/seats-movie-open-source-experimental/">
   <meta property="og:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Seats Movie open-source booking demo and a cinema seat map">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Seats Movie | Movie Seat Booking Demo &amp; Seat Map">
-  <meta name="twitter:description" content="Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.">
+  <meta name="twitter:title" content="Open-Source Movie Seat Booking Demo | Seats Movie">
+  <meta name="twitter:description" content="Try an independent open-source movie seat booking demo with a 48-seat cinema map, sample showtimes and a Rust/Axum API. No payments or real tickets.">
   <meta name="twitter:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.png">
   <meta name="twitter:image:alt" content="Seats Movie open-source booking demo and a cinema seat map">
   <link rel="stylesheet" href="styles.css">
@@ -31,7 +31,7 @@
     "@type": "SoftwareSourceCode",
     "name": "Seats Movie",
     "url": "https://svajagan.github.io/seats-movie-open-source-experimental/",
-    "description": "Try the Seats Movie demo. Choose a showtime, find two seats together on a cinema seat map and compare prices. Explore the open-source Rust booking engine.",
+    "description": "Try an independent open-source movie seat booking demo with a 48-seat cinema map, sample showtimes and a Rust/Axum API. No payments or real tickets.",
     "inLanguage": "en",
     "codeRepository": "https://github.com/svajagan/seats-movie-open-source-experimental",
     "programmingLanguage": [
@@ -45,7 +45,15 @@
       "Rust",
       "Web browser"
     ],
-    "discussionUrl": "https://github.com/svajagan/seats-movie-open-source-experimental/issues"
+    "discussionUrl": "https://github.com/svajagan/seats-movie-open-source-experimental/issues",
+    "keywords": [
+      "open-source movie seat booking",
+      "cinema seat map demo",
+      "Rust booking engine",
+      "Axum API",
+      "adjacent seat finder",
+      "browser booking simulation"
+    ]
   }
   </script>
   <script src="app.js" defer></script>
@@ -121,6 +129,20 @@
       </div>
       <a class="cta" href="contribute/">Find a task →</a>
     </section>
+    <section class="guide" aria-labelledby="project-overview">
+      <h2 id="project-overview">What is this movie seat booking demo?</h2>
+      <p>Seats Movie is an independent open-source software demo for exploring cinema seat selection and booking rules. It is not a live cinema service: showtimes, prices and confirmations are simulated, and no payment or ticket is issued.</p>
+      <h3>What you can explore</h3>
+      <ul>
+        <li>A 48-seat cinema map with six rows and eight seats per row.</li>
+        <li>Three sample showtimes with different demonstration prices.</li>
+        <li>An adjacent-seat finder that looks for two available seats on the same side of the aisle.</li>
+        <li>A Rust booking domain and Axum HTTP API that validate a complete seat selection before changing inventory.</li>
+      </ul>
+      <h3>How the demo works</h3>
+      <p>The browser simulation runs locally in your tab and resets when you reload. The separate Rust API uses in-memory sample data and serializes booking changes within one process. It is an educational prototype, not a production reservation system.</p>
+      <p>Source code, setup instructions and contribution tasks are available in the <a href="https://github.com/svajagan/seats-movie-open-source-experimental">public GitHub repository</a>.</p>
+    </section>
     <section class="guide" aria-labelledby="about">
       <h2 id="about">Movie seat selection guide</h2>
       <details open id="seat-prices">
@@ -153,6 +175,46 @@
       </details>
     </section>
   </main>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many seats can I select at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can select up to eight available seats per booking. Each showtime has its own seat map with six rows of eight. A crossed-out seat is already booked for that showtime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find two movie seats together?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Row A is closest to the screen. The centre aisle separates seats 4 and 5. Choose a showtime, then use Find two seats together to highlight a free pair near the middle of the map on the same side of the aisle. You can change the selection before confirming."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens when I confirm a selection?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The browser demo marks the seats as booked for that showtime in this tab. Reset the demo or reload to start over. No payment is collected and no ticket is issued."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Rust API prevent partial bookings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Rust domain checks the whole request before changing inventory, so if one requested seat is unavailable, the other requested seats remain available. The Axum service serializes bookings within one process and returns HTTP 409 for the conflict."
+        }
+      }
+    ]
+  }
+  </script>
   <footer class="wrap">
     <p>Original concept by Sunith · Independent implementation</p>
     <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/LICENSE">MIT license</a>
