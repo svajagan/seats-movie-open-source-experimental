@@ -11,8 +11,12 @@ const publicFiles = [
   "robots.txt",
   "indexnow.txt",
   "_headers",
+  "contribute/index.html",
+  "contribute/tasks.js",
+  "contribute/ideas.js",
+  "contribute/community.js",
 ];
-const publicDirectories = ["assets", "contribute"];
+const publicDirectories = ["assets"];
 
 if (output === root) {
   throw new Error("Refusing to use the repository root as the build output.");
