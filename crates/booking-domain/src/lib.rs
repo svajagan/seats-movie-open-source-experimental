@@ -18,7 +18,10 @@ impl fmt::Display for BookingError {
             Self::DuplicateSeat(seat) => write!(f, "Seat {seat} was selected more than once."),
             Self::InvalidSeat(seat) => write!(f, "Seat {seat} does not exist for this show."),
             Self::SeatUnavailable(seat) => write!(f, "Seat {seat} is no longer available."),
-            Self::PriceOverflow => write!(f, "The booking total exceeds the supported price range."),
+            Self::PriceOverflow => write!(
+                f,
+                "The booking total exceeds the supported price range."
+            ),
         }
     }
 }
@@ -134,7 +137,9 @@ impl Show {
         // must preserve the same all-or-nothing guarantee as seat validation.
         let seat_count = u32::try_from(requested_seats.len())
             .map_err(|_| BookingError::PriceOverflow)?;
-        let total_price_inr = self.summary.price_inr
+        let total_price_inr = self
+            .summary
+            .price_inr
             .checked_mul(seat_count)
             .ok_or(BookingError::PriceOverflow)?;
 
