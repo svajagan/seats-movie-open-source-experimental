@@ -99,7 +99,10 @@ async fn oversized_body_is_rejected_before_booking() {
     let response = send(app(), Method::POST, "/api/bookings", Some(body)).await;
     // Axum's DefaultBodyLimit rejects oversized extractor bodies with 413.
     assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
-    assert_eq!(json_body(response).await["error"]["code"], "request_too_large");
+    assert_eq!(
+        json_body(response).await["error"]["code"],
+        "request_too_large"
+    );
 }
 
 #[tokio::test]
@@ -139,7 +142,10 @@ async fn invalid_show_id_and_selection_bounds_are_rejected() {
     )
     .await;
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-    assert_eq!(json_body(response).await["error"]["code"], "invalid_seat_selection");
+    assert_eq!(
+        json_body(response).await["error"]["code"],
+        "invalid_seat_selection"
+    );
 }
 
 #[tokio::test]
