@@ -48,7 +48,9 @@ impl From<BookingError> for ApiError {
             BookingError::EmptySelection => (StatusCode::BAD_REQUEST, "empty_selection"),
             BookingError::DuplicateSeat(_) => (StatusCode::BAD_REQUEST, "duplicate_seat"),
             BookingError::InvalidSeat(_) => (StatusCode::BAD_REQUEST, "invalid_seat"),
-            BookingError::PriceOverflow => (StatusCode::UNPROCESSABLE_ENTITY, "price_overflow"),
+            BookingError::PriceOverflow => {
+                (StatusCode::UNPROCESSABLE_ENTITY, "price_overflow")
+            }
         };
         Self(status, code, error.to_string())
     }
@@ -170,7 +172,6 @@ fn seed_store() -> Store {
         next_booking_number: 1,
     }
 }
-
 
 #[cfg(test)]
 mod tests {
