@@ -64,6 +64,8 @@
     <nav class="wrap" aria-label="Main">
       <a class="brand" href="./"><img src="assets/seat.svg" width="34" height="34" alt="">Seats Movie</a>
       <a href="./" aria-current="page">Demo</a>
+      <a href="guides/cinema-seat-map/">Seat map guide</a>
+      <a href="guides/rust-axum-booking-api/">Rust API guide</a>
       <a href="contribute/">Contribute</a>
       <a class="source" href="https://github.com/svajagan/seats-movie-open-source-experimental">GitHub ↗</a>
     </nav>
@@ -141,7 +143,7 @@
       </ul>
       <h3>How the demo works</h3>
       <p>The browser simulation runs locally in your tab and resets when you reload. The separate Rust API uses in-memory sample data and serializes booking changes within one process. It is an educational prototype, not a production reservation system.</p>
-      <p>Source code, setup instructions and contribution tasks are available in the <a href="https://github.com/svajagan/seats-movie-open-source-experimental">public GitHub repository</a>.</p>
+      <p>Explore the <a href="guides/cinema-seat-map/">cinema seat map guide</a> for selection behaviour, or the <a href="guides/rust-axum-booking-api/">Rust and Axum API guide</a> for endpoints and booking validation. Source code and contribution tasks are available in the <a href="https://github.com/svajagan/seats-movie-open-source-experimental">public GitHub repository</a>.</p>
     </section>
     <section class="guide" aria-labelledby="about">
       <h2 id="about">Movie seat selection guide</h2>
@@ -175,46 +177,6 @@
       </details>
     </section>
   </main>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How many seats can I select at once?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can select up to eight available seats per booking. Each showtime has its own seat map with six rows of eight. A crossed-out seat is already booked for that showtime."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I find two movie seats together?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Row A is closest to the screen. The centre aisle separates seats 4 and 5. Choose a showtime, then use “Find two seats together” to highlight a free pair near the middle of the map on the same side of the aisle. You can change the selection before confirming."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens when I confirm a selection?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The browser demo marks the seats as booked for that showtime in this tab. Reset the demo or reload to start over. No payment is collected and no ticket is issued."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does the Rust API prevent partial bookings?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Suppose you request A1 and A2 just after someone books A2. The Rust domain checks the whole request before changing inventory, so A1 stays free. The Axum service serializes bookings within one process and returns HTTP 409 for the conflict."
-        }
-      }
-    ]
-  }
-  </script>
   <footer class="wrap">
     <p>Original concept by Sunith · Independent implementation</p>
     <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/LICENSE">MIT license</a>
