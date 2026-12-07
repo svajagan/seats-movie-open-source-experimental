@@ -22,6 +22,8 @@ test("Cloudflare Pages build publishes only the explicit static-site allowlist",
       "assets/seat.svg",
       "contribute/index.html",
       "contribute/tasks.js",
+      "contribute/ideas.js",
+      "contribute/community.js",
     ]) {
       assert.ok(existsSync(join(output, file)), file);
       assert.ok(statSync(join(output, file)).isFile(), file);
@@ -36,6 +38,7 @@ test("Cloudflare Pages build publishes only the explicit static-site allowlist",
       "docs",
       ".github",
       "wrangler.toml",
+      "contribute/AGENTS.md",
     ]) {
       assert.equal(existsSync(join(output, forbidden)), false, forbidden);
     }
