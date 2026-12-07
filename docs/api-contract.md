@@ -73,6 +73,7 @@ Error responses use:
 | HTTP | Code | Meaning |
 |---|---|---|
 | 400 | `invalid_json` | Body is malformed or cannot be deserialized |
+| 413 | `request_too_large` | Request body exceeds the 16 KiB limit |
 | 400 | `invalid_show_id` | Show ID is empty or exceeds 64 bytes |
 | 400 | `invalid_seat_selection` | More than eight IDs or an ID exceeds four bytes |
 | 400 | `empty_selection` | No seats were supplied |
@@ -81,7 +82,7 @@ Error responses use:
 | 404 | `show_not_found` | The requested show does not exist |
 | 409 | `seat_unavailable` | At least one requested seat is already booked |
 
-Malformed JSON is normalized to the error envelope. Axum may reject an oversized body before the handler runs; callers should treat non-2xx responses as failures and must not assume every framework rejection has the same envelope.
+Malformed JSON and oversized JSON bodies are normalized to the error envelope. Oversized bodies return HTTP 413 with code `request_too_large`.
 
 ## Reproducible local calls
 
