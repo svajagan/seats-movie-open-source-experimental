@@ -193,7 +193,7 @@
         "name": "How do I find two movie seats together?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Row A is closest to the screen. The centre aisle separates seats 4 and 5. Choose a showtime, then use Find two seats together to highlight a free pair near the middle of the map on the same side of the aisle. You can change the selection before confirming."
+          "text": "Row A is closest to the screen. The centre aisle separates seats 4 and 5. Choose a showtime, then use “Find two seats together” to highlight a free pair near the middle of the map on the same side of the aisle. You can change the selection before confirming."
         }
       },
       {
@@ -209,7 +209,7 @@
         "name": "How does the Rust API prevent partial bookings?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Rust domain checks the whole request before changing inventory, so if one requested seat is unavailable, the other requested seats remain available. The Axum service serializes bookings within one process and returns HTTP 409 for the conflict."
+          "text": "Suppose you request A1 and A2 just after someone books A2. The Rust domain checks the whole request before changing inventory, so A1 stays free. The Axum service serializes bookings within one process and returns HTTP 409 for the conflict."
         }
       }
     ]
