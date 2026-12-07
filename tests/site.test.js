@@ -6,7 +6,7 @@ const { join } = require("node:path");
 const root = "https://svajagan.github.io/seats-movie-open-source-experimental/";
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const titles = new Set();
-for (const dir of ["", "contribute/"]) {
+for (const dir of ["", "contribute/", "guides/cinema-seat-map/", "guides/rust-axum-booking-api/"]) {
   const path = dir + "index.html";
   const html = readFileSync(path, "utf8");
   test(path + " has a unique title, canonical URL, structured data and share image", () => {
@@ -52,24 +52,36 @@ test("task cards link to documented issues and have agent briefs", () => {
   for (const id of ids) assert.ok(guide.includes("/issues/" + id + ")"));
 });
 
-test("homepage provides answer-ready project facts and visible FAQ structured data", () => {
+test("homepage provides answer-ready facts without obsolete FAQ rich-result markup", () => {
   const homepage = readFileSync("index.html", "utf8");
-  const structuredData = [...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  const structuredData = [...homepage.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)]
     .map((match) => JSON.parse(match[1]));
   const sourceCode = structuredData.find((item) => item["@type"] === "SoftwareSourceCode");
-  const faq = structuredData.find((item) => item["@type"] === "FAQPage");
 
   assert.ok(sourceCode);
   assert.ok(sourceCode.keywords.includes("open-source movie seat booking"));
   assert.ok(sourceCode.keywords.includes("Rust booking engine"));
-  assert.ok(faq);
-  assert.equal(faq.mainEntity.length, 4);
-  assert.match(homepage, /What is this movie seat booking demo\?/);
+  assert.doesNotMatch(homepage, /"@type": "FAQPage"/);
+  assert.match(homepage, /What is this movie seat booking demo\\?/);
   assert.match(homepage, /independent open-source software demo/);
   assert.match(homepage, /not a production reservation system/);
+  assert.match(homepage, /guides\\/cinema-seat-map\\//);
+  assert.match(homepage, /guides\\/rust-axum-booking-api\\//);
+});
 
-  for (const question of faq.mainEntity) {
-    assert.ok(homepage.includes(question.name), question.name);
-    assert.ok(homepage.includes(question.acceptedAnswer.text), question.name + " answer must be visible");
-  }
+test("technical guide pages answer distinct search intents with grounded facts", () => {
+  const seatMap = readFileSync("guides/cinema-seat-map/index.html", "utf8");
+  const api = readFileSync("guides/rust-axum-booking-api/index.html", "utf8");
+
+  assert.match(seatMap, /48 seats in six rows/);
+  assert.match(seatMap, /centre aisle separates seat 4 from seat 5/);
+  assert.match(seatMap, /Find two seats together/);
+  assert.match(seatMap, /keyboard navigation/);
+  assert.match(seatMap, /does not contact a cinema/);
+
+  assert.match(api, /framework-independent Rust types and rules/);
+  assert.match(api, /HTTP <code>409 Conflict<\\/code>/);
+  assert.match(api, /validates the entire selection first/);
+  assert.match(api, /127\\.0\\.0\\.1:3000/);
+  assert.match(api, /not a production booking service/);
 });
