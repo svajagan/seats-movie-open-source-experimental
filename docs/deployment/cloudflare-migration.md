@@ -1,0 +1,76 @@
+# Cloudflare Migration Plan
+
+**Status:** Architecture recommendation only; no Cloudflare deployment has been configured.
+**Applies to:** Seats Movie independent demo.
+**Current deployment:** GitHub Pages static site; the Rust/Axum API is local-demo only.
+
+## Recommendation
+
+Use **Cloudflare Pages for the static browser demo first**. Keep the Rust/Axum API as a local-only demo until a separate backend deployment design is approved and tested.
+
+Do not assume the existing Axum binary can be deployed unchanged to a Cloudflare Worker. The current API starts a Tokio TCP listener on `127.0.0.1:3000`; Workers use a request/event runtime rather than a conventional process that binds a listening TCP port. The current API also stores inventory in process memory, which is not durable or safe as shared booking inventory across horizontally distributed isolates.
+
+## Phase 0 — Confirm target and preserve rollback
+
+Before changing deployment files, confirm:
+- Cloudflare Pages or Workers is the intended product for the frontend.
+- The desired public hostname and DNS ownership.
+- Whether GitHub Pages should remain live as rollback until Cloudflare is verified.
+- Whether the API is still local-demo-only (recommended) or needs a separately designed hosted backend.
+
+Never change registrar nameservers, DNS records, canonical URLs, or production routing based only on this document.
+
+## Phase 1 — Static frontend on Cloudflare Pages
+
+The current frontend is plain HTML, CSS, JavaScript, and local assets. It has no framework build step or npm dependency requirement. This makes the static frontend a good candidate for Pages.
+
+Proposed Pages settings:
+- Connect the GitHub repository and the reviewed deployment branch.
+- Build command: none (static assets).
+- Build output directory: repository root only if the Pages configuration is set to publish the root; otherwise use a dedicated staging directory containing only public website assets.
+- Do not publish Rust source, repository metadata, contributor-only files, secrets, or internal docs as website assets.
+- Preserve relative asset paths and the `/contribute/` route.
+- Keep the browser simulation as the default experience.
+
+The current GitHub Pages workflow explicitly stages a limited set of website files into `_site`. Reuse that allowlist concept if adding a Cloudflare build/staging step. Do not expose the whole repository root without checking every file that would become public.
+
+## Phase 2 — Routing and API behavior
+
+The browser client calls same-origin `/api` only when explicitly placed in API mode. The static demo is the default and must continue to work without a backend.
+
+- Do not configure a fake `/api` origin or silently route API errors to simulated bookings.
+- If the API is not deployed, leave API mode disabled and document the local-only API.
+- If a future Worker API is approved, implement and test a Worker-compatible handler using the Workers runtime and a durable shared data store. Do not just wrap the existing TCP listener.
+- Cloudflare Durable Objects may be evaluated for strongly coordinated per-show inventory, but require a reviewed data model, lifecycle, idempotency, and concurrency design.
+- D1 or another durable store may be evaluated for show/catalog data and booking records; seat reservation transactions and conflict handling must be explicitly proven.
+- Never present in-memory demo bookings as real reservations.
+
+## Phase 3 — Domain, canonical URLs, and security
+
+Once the target hostname is confirmed and the Cloudflare deployment is live:
+1. Verify HTTPS and custom-domain ownership.
+2. Verify all static routes, assets, and trailing-slash behavior.
+3. Verify the CSP still permits only required resources and connections.
+4. Update canonical, Open Graph, Twitter, sitemap, robots, and structured-data URLs together in a separate reviewed change.
+5. Keep the independent-demo notice, Sunith attribution, non-affiliation wording, and user-initiated link to `https://seats.movie/` unchanged.
+6. Keep GitHub Pages available until smoke tests and rollback are proven.
+
+Do not add permissive wildcard CORS, public admin endpoints, secrets in frontend variables, or payment/ticket flows as part of a hosting migration.
+
+## Verification checklist
+
+- [ ] Cloudflare Pages project and branch settings confirmed.
+- [ ] Public asset allowlist reviewed.
+- [ ] Root route and `/contribute/` load.
+- [ ] CSS, JS, SVG, and PNG assets return successfully.
+- [ ] Keyboard navigation and seat selection work on mobile and desktop.
+- [ ] Browser simulation works with no API.
+- [ ] API mode displays a clear failure when the API is unavailable and never silently simulates.
+- [ ] No Rust source, private docs, secrets, or repository metadata are published.
+- [ ] CSP, attribution, non-affiliation notice, and original-site link remain intact.
+- [ ] Custom domain, canonical metadata, sitemap, and robots are correct.
+- [ ] Rollback to the prior GitHub Pages deployment is documented and tested.
+
+## Explicitly out of scope
+
+This plan does not deploy the API, provision databases, change DNS, modify canonical website identity, add payments, issue tickets, or claim production readiness.
