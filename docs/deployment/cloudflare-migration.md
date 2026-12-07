@@ -63,11 +63,11 @@ Do not add permissive wildcard CORS, public admin endpoints, secrets in frontend
 
 For a new Pages project, connect the repository, choose `main` as the production branch, set build command to `node scripts/build-pages.mjs`, and set build output to `dist`. Keep preview deployments enabled for pull requests. For an existing Pages project, reconcile its downloaded Wrangler config first as described above. Cloudflare's Git integration deploys pushes and creates preview deployments; a PR preview should be validated before switching the production hostname.
 
-## Known pre-deployment blocker: idea submission CSP
+## CSP and contributor API compatibility
 
-The contributor idea form sends a browser `fetch` request to `https://seats-movie-ideas.insightfulbottle32.chatgpt.site/ideas` from `contribute/ideas.js`. The current CSP in the protected root `index.html` and the proposed Cloudflare `_headers` policy use `connect-src 'self'`, which does not allow that external origin. This means the idea submission request can be blocked by the browser CSP even though the rest of the static demo works.
+The contributor page uses two narrowly scoped external connections: `https://seats-movie-ideas.insightfulbottle32.chatgpt.site` for idea submissions and `https://api.github.com` for public community/task data. Its HTML meta CSP already lists these origins. Cloudflare's `_headers` CSP must allow the same two hosts as well as `'self'`; otherwise the response-header policy will block requests even when the page meta policy allows them.
 
-Before calling the Cloudflare migration complete, the maintainer must explicitly review a narrowly scoped CSP update that adds only `https://seats-movie-ideas.insightfulbottle32.chatgpt.site` to `connect-src` in both the HTML meta policy and Cloudflare `_headers`. Do not use a wildcard. The `index.html` change is protected by `AGENTS.md` and must not be made without explicit maintainer approval. Until then, treat idea submission as a known blocker and test it separately from the seat-map demo.
+The committed `_headers` policy now includes those exact origins and no wildcard. Keep the HTML meta CSP and response-header CSP synchronized if either endpoint changes. Validate both contributor form submission and public GitHub data retrieval in a Cloudflare preview deployment before changing production routing.
 
 ## Verification checklist
 
