@@ -7,7 +7,12 @@ use booking_api::app;
 use serde_json::{json, Value};
 use tower::ServiceExt;
 
-async fn send(router: Router, method: Method, uri: &str, body: Option<String>) -> axum::response::Response {
+async fn send(
+    router: Router,
+    method: Method,
+    uri: &str,
+    body: Option<String>,
+) -> axum::response::Response {
     let mut builder = Request::builder().method(method).uri(uri);
     if body.is_some() {
         builder = builder.header("content-type", "application/json");
@@ -31,7 +36,10 @@ fn booking(show_id: &str, seats: &[&str]) -> String {
 async fn health_shows_and_seat_map_endpoints_return_expected_shapes() {
     let response = send(app(), Method::GET, "/health", None).await;
     assert_eq!(response.status(), StatusCode::OK);
-    assert_eq!(json_body(response).await, json!({"status":"ok","service":"booking-api"}));
+    assert_eq!(
+        json_body(response).await,
+        json!({"status":"ok","service":"booking-api"})
+    );
 
     let response = send(app(), Method::GET, "/api/shows", None).await;
     assert_eq!(response.status(), StatusCode::OK);
@@ -103,7 +111,10 @@ async fn invalid_show_id_and_selection_bounds_are_rejected() {
     )
     .await;
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-    assert_eq!(json_body(response).await["error"]["code"], "invalid_show_id");
+    assert_eq!(
+        json_body(response).await["error"]["code"],
+        "invalid_show_id"
+    );
 
     let too_many: Vec<&str> = vec!["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B1"];
     let response = send(
@@ -114,7 +125,10 @@ async fn invalid_show_id_and_selection_bounds_are_rejected() {
     )
     .await;
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-    assert_eq!(json_body(response).await["error"]["code"], "invalid_seat_selection");
+    assert_eq!(
+        json_body(response).await["error"]["code"],
+        "invalid_seat_selection"
+    );
 
     let response = send(
         app(),
@@ -166,7 +180,10 @@ async fn rejected_mixed_booking_does_not_partially_reserve_available_seats() {
     )
     .await;
     assert_eq!(rejected.status(), StatusCode::CONFLICT);
-    assert_eq!(json_body(rejected).await["error"]["code"], "seat_unavailable");
+    assert_eq!(
+        json_body(rejected).await["error"]["code"],
+        "seat_unavailable"
+    );
 
     let inventory = send(router, Method::GET, "/api/shows/show-001/seats", None).await;
     let seats = json_body(inventory).await;
