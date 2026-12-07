@@ -10,6 +10,12 @@ Use **Cloudflare Pages for the static browser demo first**. Keep the Rust/Axum A
 
 Do not assume the existing Axum binary can be deployed unchanged to a Cloudflare Worker. The current API starts a Tokio TCP listener on `127.0.0.1:3000`; Workers use a request/event runtime rather than a conventional process that binds a listening TCP port. The current API also stores inventory in process memory, which is not durable or safe as shared booking inventory across horizontally distributed isolates.
 
+### Why Pages is the initial recommendation
+
+Cloudflare's current documentation recommends Workers for new static and full-stack projects. Pages is still a valid static-hosting option. This plan chooses Pages as the lowest-change migration path for this repository: it already has a static-site deployment model, a GitHub-based review workflow, no server-side frontend requirement, and no need to introduce a Worker runtime just to serve HTML/CSS/JavaScript.
+
+If no Pages project exists yet and the migration is still at the architecture-selection stage, compare Workers Static Assets before creating the Cloudflare project. Choose one deployment model deliberately; do not maintain parallel Pages and Workers configurations without a clear reason.
+
 ## Phase 0 — Confirm target and preserve rollback
 
 Before changing deployment files, confirm:
@@ -94,3 +100,5 @@ This plan does not deploy the API, provision databases, change DNS, modify canon
 - [Pages Wrangler configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
 - [Pages custom headers](https://developers.cloudflare.com/pages/configuration/headers/)
 - [Deploy static HTML to Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
+- [Migrate from Pages to Workers](https://developers.cloudflare.com/pages/migrate-to-workers/)
+- [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/).
