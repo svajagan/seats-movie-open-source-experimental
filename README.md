@@ -2,7 +2,7 @@
 
 Try a 48-seat cinema map, find two seats together and compare showtimes. The browser simulation works without a backend. The separate Rust and Axum API demonstrates server-side seat validation and all-or-nothing bookings.
 
-[**Try the demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [**Find a contribution**](agent-tasks.md) · [**Open issues**](https://github.com/svajagan/seats-movie-open-source-experimental/issues) · [**Visit the original seats.movie website**](https://seats.movie/)
+[**Try the demo**](https://svajagan.github.io/seats-movie-open-source-experimental/) · [**Cinema seat map guide**](https://svajagan.github.io/seats-movie-open-source-experimental/guides/cinema-seat-map/) · [**Rust/Axum API guide**](https://svajagan.github.io/seats-movie-open-source-experimental/guides/rust-axum-booking-api/) · [**Find a contribution**](agent-tasks.md) · [**Open issues**](https://github.com/svajagan/seats-movie-open-source-experimental/issues) · [**Visit the original seats.movie website**](https://seats.movie/)
 
 ![Seats Movie interactive demo with a cinema seat map](assets/seats-demo.png)
 
