@@ -1,8 +1,8 @@
 import { cp, mkdir, rm } from "node:fs/promises";
-import { resolve, join } from "node:path";
+import { resolve, join, sep } from "node:path";
 
 const root = process.cwd();
-const output = resolve("dist");
+const output = resolve(process.argv[2] || "dist");
 const publicFiles = [
   "index.html",
   "styles.css",
@@ -18,8 +18,8 @@ const publicFiles = [
 ];
 const publicDirectories = ["assets"];
 
-if (output === root) {
-  throw new Error("Refusing to use the repository root as the build output.");
+if (output === root || (output.startsWith(root + sep) && output !== resolve(root, "dist"))) {
+  throw new Error("Build output must be ./dist or a directory outside the repository.");
 }
 
 await rm(output, { recursive: true, force: true });
