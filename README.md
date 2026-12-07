@@ -36,6 +36,16 @@ Seats Movie is an independent open-source implementation exploring the backend a
 
 The API currently uses in-memory demo data and binds to `127.0.0.1:3000`. Its inventory resets on restart. It has no authentication, authorization, durable storage, rate limiting, production TLS configuration, payment processing, or real ticket issuance. It is not production-ready and must not be exposed publicly or used with personal/payment data.
 
+## Cloudflare Pages migration
+
+The repository includes an allowlist-based static build for a planned Cloudflare Pages deployment. It stages only the public website files into `dist/`; it does not publish Rust source, internal documentation, or repository metadata.
+
+```sh
+node scripts/build-pages.mjs
+```
+
+Configure Cloudflare Pages with build command `node scripts/build-pages.mjs` and output directory `dist`. See the [Cloudflare migration plan](docs/deployment/cloudflare-migration.md) before connecting an existing project or changing DNS. The current live-site canonical URLs and GitHub Pages workflow remain unchanged until the Cloudflare deployment and hostname are verified.
+
 ## Run locally
 
 ### Browser demo
