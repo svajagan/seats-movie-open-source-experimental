@@ -86,3 +86,11 @@ The committed `_headers` policy now includes those exact origins and no wildcard
 ## Explicitly out of scope
 
 This plan does not deploy the API, provision databases, change DNS, modify canonical website identity, add payments, issue tickets, or claim production readiness.
+
+## Official Cloudflare references
+
+- [Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+- [Pages Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
+- [Pages Wrangler configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+- [Pages custom headers](https://developers.cloudflare.com/pages/configuration/headers/)
+- [Deploy static HTML to Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
