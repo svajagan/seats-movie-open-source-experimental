@@ -1,56 +1,90 @@
-# 12-Month Product Growth Roadmap (December 2026 – December 2027)
+# 24-Month Product Growth Roadmap (December 2026 – December 2028)
 
 ## Mission
-Grow the independent Seats project into a discoverable, useful, accessible, well-tested open-source reference for cinema seat-map and booking-flow engineering. Growth means more qualified discovery, successful demo journeys, contributor participation, and technical credibility—not unsupported claims of live cinema bookings.
+Build the independent Seats project into a discoverable, useful, accessible, technically credible open-source reference for cinema seat-map UX and booking-flow engineering. This is a multi-year growth backlog, not a promise that every item ships on a fixed date.
 
-## Non-negotiable product boundaries
+## Product boundaries
 - The browser experience and Rust/Axum service remain demos unless maintainers separately approve a production architecture.
-- Do not claim live cinema inventory, confirmed real-world reservations, payment processing, real ticket issuance, or production readiness.
-- No scraping, copying, or reverse engineering of seats.movie proprietary code, assets, branding, private materials, or APIs.
+- Never claim live cinema inventory, real-world reservations, payment processing, real ticket issuance, or production readiness.
+- Do not copy or reverse engineer seats.movie proprietary code, assets, branding, private materials, or APIs.
 - Preserve Sunith attribution, the independent-project/non-affiliation notice, and the user-initiated link to https://seats.movie/.
-- No database, authentication, payment, ticketing, public API deployment, DNS, or hosting migration without separate reviewed design and maintainer approval.
-- Analytics must be privacy-preserving and explicitly approved before any tracking is introduced.
+- No database, authentication, payment, ticketing, public API deployment, DNS or hosting migration without a separate reviewed design and maintainer approval.
+- No analytics or tracking until a privacy review and explicit maintainer approval.
 
-## How success will be measured
-First establish baselines; do not invent current traffic or conversion figures. Track:
-1. Search discovery: impressions, qualified clicks, indexed useful pages, and branded/non-branded queries.
-2. Demo usability: completion rate of scripted demo tasks, errors, and mobile/keyboard task success.
-3. Quality: CI reliability, escaped regressions, accessibility findings, performance budgets.
-4. Open-source growth: first-time contributors, meaningful PRs, issue response time, documentation task completion.
-5. Trust: attribution/privacy/security checks and accuracy of product claims.
+## Growth scorecard
+Establish baselines before targets. Do not invent traffic, rankings, conversion or contributor counts.
+1. Discovery: search impressions, qualified clicks, useful indexed pages and query intent coverage.
+2. Experience: demo task completion, error recovery, keyboard and mobile success.
+3. Engineering: CI reliability, regression rate, performance budgets and dependency health.
+4. Community: first-time contributors, meaningful PRs, review turnaround and issue ageing.
+5. Trust: accurate product claims, attribution, privacy and security hygiene.
 
-## Quarterly sequence
+## Delivery model
+- Monthly: review metrics, open issues, dependencies, accessibility findings and roadmap health.
+- Quarterly: publish a concise progress note with shipped work, evidence, regressions and decisions.
+- Each implementation issue needs acceptance criteria, tests, documentation and privacy/security review.
+- Split large work into focused PRs; link PRs to issues; do not push directly to main.
+- Target quarters are planning windows, not delivery guarantees. Reprioritize from evidence.
 
-### Q1 2027 — Foundation and evidence
-- Product brief, user research, privacy/measurement plan.
-- Close out existing API/domain test and documentation review work.
-- Complete accessibility manual checks and automate the most valuable regressions.
-- Improve mobile usability and end-to-end browser coverage.
-- Establish performance and SEO baselines before changing content or code.
+## 2027 — Foundation, discovery and contributor growth
 
-### Q2 2027 — Discoverability and conversion
-- Build a useful content cluster around seat maps, booking-domain correctness, Rust/Axum demo API, and contributor onboarding.
-- Improve technical SEO, structured metadata, internal links, sitemap and crawl/index diagnostics.
-- Improve first-run experience, demo explanations, error recovery and contribution calls to action.
-- Add a reproducible demo/playground guide and architecture diagrams.
+### Q1 2027 — Establish the baseline
+- Product brief and success metrics.
+- User research and privacy-preserving measurement policy.
+- Mobile seat-map usability.
+- End-to-end browser tests.
+- Complete manual accessibility checks and add regression gates.
+- Core Web Vitals baseline and performance budgets.
+- Close out existing API/domain tests and documentation reviews.
 
-### Q3 2027 — Community and engineering credibility
-- Publish small, self-contained contributor projects and a regular release/change log.
-- Improve CI speed/reliability, dependency hygiene, supply-chain checks and issue triage.
-- Add localization only where user research demonstrates demand.
-- Evaluate optional architecture experiments (persistence, seat holds, ABFS) independently; no adoption without evidence and approval.
+### Q2 2027 — Improve discovery and first-use experience
+- Search-intent content cluster and technical SEO audit.
+- First-run onboarding and contributor conversion.
+- Architecture diagrams and interactive walkthrough.
+- Release process, changelog and project updates.
+- Content quality review based on actual search data.
 
-### Q4 2027 — Validate, consolidate and plan next year
-- Re-run usability, accessibility, performance and SEO measurements against Q1 baselines.
-- Retire low-value work, resolve stale issues and publish an evidence-based annual report.
-- Prioritize 2028 from measured user and contributor needs, not feature volume.
+### Q3 2027 — Build community and engineering credibility
+- Contributor programme and scoped starter tasks.
+- CI speed/reliability improvements without weakening gates.
+- Dependency and software supply-chain safeguards.
+- Localization demand assessment and conditional pilot.
+- Isolated ABFS benchmark with evidence-based decision.
 
-## Operating cadence
-- Monthly: review metrics, issue ageing, dependency/security alerts, and roadmap scope.
-- Each quarter: publish a short progress note with completed work, evidence, regressions and decisions.
-- Every feature: define user problem, acceptance criteria, tests, documentation, privacy/security impact, and rollback path.
-- Keep tasks small enough for focused PRs; link implementation PRs to their issue.
-- Draft PRs remain drafts until checks pass and maintainers review them.
+### Q4 2027 — Validate and consolidate
+- Repeat discovery, usability, accessibility and performance measurements.
+- Publish annual impact report and 2028 priorities.
+- Resolve stale tasks and document deferred experiments.
+
+## 2028 — Depth, ecosystem and durable project operations
+
+### Q1 2028 — Deepen the learning experience
+- Add structured learning paths for frontend, Rust domain and API testing.
+- Create reproducible architecture labs and failure-scenario walkthroughs.
+- Expand test coverage for browser compatibility and assistive technology.
+- Improve documentation search, navigation and cross-linking.
+- Establish a public project health dashboard based only on trustworthy repository data.
+
+### Q2 2028 — Expand reach responsibly
+- Publish original technical case studies and measured engineering write-ups.
+- Improve multilingual documentation workflow if 2027 evidence justifies it.
+- Create community feedback and discussion rituals with clear moderation rules.
+- Improve discoverability for documentation and examples, not thin SEO landing pages.
+- Explore educational partnerships or contributor events only with maintainer capacity.
+
+### Q3 2028 — Strengthen maintainability and ecosystem
+- Review modularity and domain boundaries using evidence from actual change friction.
+- Add compatibility matrix and supported environment policy.
+- Improve test fixtures, deterministic data and local developer tooling.
+- Audit licenses, attribution and third-party asset provenance.
+- Create a sustainable maintainer and release continuity plan.
+
+### Q4 2028 — Prove impact and set the next horizon
+- Repeat the full scorecard against 2027/2028 baselines.
+- Publish two-year project impact and lessons report.
+- Conduct a maintainability, accessibility, security and documentation audit.
+- Revisit deferred storage/seat-hold architecture only if real requirements justify it.
+- Create a 2029 roadmap with explicit capacity, non-goals and measurable outcomes.
 
 ## Backlog
-The linked GitHub issues created for this roadmap break the programme into independently reviewable tasks. Dates are target windows, not promises of production releases.
+GitHub issues #34–#52 cover the initial 2027 programme. Issues #54 onward extend the roadmap through 2028. Keep all work reviewable and evidence-led.
