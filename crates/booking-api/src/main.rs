@@ -176,6 +176,13 @@ mod tests {
     use super::*;
 
     #[test]
+    fn price_overflow_maps_to_unprocessable_entity() {
+        let error = ApiError::from(BookingError::PriceOverflow);
+        assert_eq!(error.0, StatusCode::UNPROCESSABLE_ENTITY);
+        assert_eq!(error.1, "price_overflow");
+    }
+
+    #[test]
     fn show_summaries_are_sorted_by_id() {
         let alpha = Show::new(
             "show-b",
