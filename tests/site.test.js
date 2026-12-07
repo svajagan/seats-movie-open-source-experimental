@@ -85,3 +85,11 @@ test("technical guide pages answer distinct search intents with grounded facts",
   assert.ok(api.includes("127.0.0.1:3000"));
   assert.match(api, /not a production booking service/);
 });
+
+test("Pages deployment stages every guide URL listed in the sitemap", () => {
+  const workflow = readFileSync(".github/workflows/pages.yml", "utf8");
+  for (const path of ["guides/cinema-seat-map/", "guides/rust-axum-booking-api/"]) {
+    assert.ok(sitemap.includes(root + path), path + " must be in the sitemap");
+    assert.ok(workflow.includes("cp " + path + "index.html _site/" + path), path + " must be published");
+  }
+});
