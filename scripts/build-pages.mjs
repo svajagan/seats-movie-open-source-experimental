@@ -2,7 +2,7 @@ import { cp, mkdir, rm } from "node:fs/promises";
 import { resolve, join } from "node:path";
 
 const root = process.cwd();
-const output = resolve(process.argv[2] || "dist");
+const output = resolve("dist");
 const publicFiles = [
   "index.html",
   "styles.css",
