@@ -1,14 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, existsSync, rmSync, statSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync, existsSync, rmSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 test("Cloudflare Pages build publishes only the explicit static-site allowlist", () => {
-  const output = mkdtempSync(join(tmpdir(), "seats-movie-pages-"));
+  const output = resolve("dist");
   try {
-    execFileSync(process.execPath, ["scripts/build-pages.mjs", output], {
+    execFileSync(process.execPath, ["scripts/build-pages.mjs"], {
       stdio: "pipe",
     });
 
