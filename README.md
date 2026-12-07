@@ -118,7 +118,7 @@ The [website form](https://svajagan.github.io/seats-movie-open-source-experiment
 
 ## IndexNow notifications
 
-A push to this repository’s `main` with `[indexnow]` in the head commit message opts into a notification after Pages deploys. Use this tag when both public pages change. The read-only job checks the public verification file and both HTML pages against the deployed commit before sending their canonical URLs in one POST. The project-scoped `indexnow.txt` is a public ownership proof. Never put API credentials in this file.
+A push to this repository’s `main` with `[indexnow]` in the head commit message opts into a notification after Pages deploys. Use this tag when both public pages change. The read-only job checks the public verification file and all four HTML pages against the deployed commit before sending their canonical URLs in one POST. The project-scoped `indexnow.txt` is a public ownership proof. Never put API credentials in this file.
 
 The Pages job log records the HTTP status. A 200 acknowledges receipt, while 202 means ownership validation is pending. Neither guarantees indexing. The tests use mocked responses and never contact IndexNow.
 
