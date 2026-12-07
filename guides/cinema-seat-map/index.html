@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Interactive Cinema Seat Map Demo | Seats Movie</title>
+  <meta name="description" content="Explore a 48-seat cinema map, understand seat availability and find two adjacent movie seats. Free open-source browser demo with keyboard controls.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://svajagan.github.io/seats-movie-open-source-experimental/guides/cinema-seat-map/">
+  <link rel="icon" href="../../assets/seat.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Seats Movie">
+  <meta property="og:title" content="Interactive Cinema Seat Map Demo | Seats Movie">
+  <meta property="og:description" content="Explore a 48-seat cinema map, understand seat availability and find two adjacent movie seats. Free open-source browser demo with keyboard controls.">
+  <meta property="og:url" content="https://svajagan.github.io/seats-movie-open-source-experimental/guides/cinema-seat-map/">
+  <meta property="og:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open-source cinema seat map with available, selected and booked seats">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Interactive Cinema Seat Map Demo",
+    "url": "https://svajagan.github.io/seats-movie-open-source-experimental/guides/cinema-seat-map/",
+    "description": "A practical guide to the Seats Movie 48-seat cinema map, seat availability, adjacent-seat selection and keyboard controls.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Seats Movie",
+      "url": "https://svajagan.github.io/seats-movie-open-source-experimental/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Seats Movie browser demo",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any modern web browser"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../../"><img src="../../assets/seat.svg" width="34" height="34" alt="">Seats Movie</a>
+      <a href="../../">Demo</a>
+      <a href="../rust-axum-booking-api/">Rust API guide</a>
+      <a href="../../contribute/">Contribute</a>
+      <a class="source" href="https://github.com/svajagan/seats-movie-open-source-experimental">GitHub ↗</a>
+    </nav>
+  </header>
+  <aside class="notice" aria-label="Independent demo notice">
+    <div class="wrap">
+      <p><strong>Independent demo — not the official seats.movie website.</strong> Unaffiliated with Sunith, creator of the original concept.</p>
+      <a href="https://seats.movie/" target="_blank" rel="noopener noreferrer">Visit seats.movie ↗</a>
+    </div>
+  </aside>
+  <main class="wrap guide-article" id="main">
+    <p class="eyebrow">Open source / interactive demo</p>
+    <h1>Interactive cinema seat map demo</h1>
+    <p class="lead">A cinema seat map turns a room of numbered seats into a clear choice: which seats are free, which are taken, and which seats can be selected together? Seats Movie is a small, inspectable example of that interaction.</p>
+    <p><a class="cta" href="../../">Try the 48-seat demo →</a></p>
+
+    <h2>How this seat map is arranged</h2>
+    <p>The sample auditorium contains 48 seats in six rows, labelled A through F, with eight seats in each row. Row A is nearest the screen. The centre aisle separates seat 4 from seat 5, so seats on opposite sides of the aisle are not treated as an adjacent pair.</p>
+    <p>Each seat has a stable label such as A1 or F8. The interface distinguishes available, selected and booked seats, and shows the selected seat labels and running total before confirmation.</p>
+
+    <h2>How to find two seats together</h2>
+    <ol>
+      <li>Choose one of the sample showtimes.</li>
+      <li>Activate <strong>Find two seats together</strong>.</li>
+      <li>The demo searches neighbouring seat positions, skips the centre aisle and ignores unavailable seats.</li>
+      <li>It ranks eligible pairs by proximity to the middle of the auditorium and selects the best-scoring pair.</li>
+      <li>You can change either seat before confirming the simulation.</li>
+    </ol>
+    <p>This is a simple demonstration heuristic, not a guarantee that a real cinema would consider a pair the best available. A production system may need to account for accessible seating, companion seats, premium sections, group size, blocked views and venue-specific rules.</p>
+
+    <h2>What the sample prices mean</h2>
+    <p>The browser simulation uses three fixed example showtimes: 10:30 am at ₹180 per seat, 2:00 pm at ₹210 per seat, and 7:30 pm at ₹240 per seat. These values are sample data for the fictional film <em>The Last Horizon</em>, not live cinema prices or an offer to purchase tickets.</p>
+
+    <h2>Keyboard and accessibility behaviour</h2>
+    <p>The seat map supports keyboard navigation. Use the arrow keys to move between available seats, and Space or Enter to select or deselect a seat. Booked seats are disabled and skipped during arrow-key movement. The controls expose labels and pressed states so assistive technology can identify the seat and its selection state.</p>
+
+    <h2>What happens after confirmation?</h2>
+    <p>In browser simulation mode, confirming a selection marks those seats as booked for that showtime in the current tab. Reloading the page restores the sample inventory. The simulation does not contact a cinema, collect payment, reserve live inventory or issue a ticket.</p>
+
+    <h2>Explore the implementation</h2>
+    <p>The browser interaction is implemented in <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/app.js">app.js</a>. The independent Rust domain and Axum API are described in the <a href="../rust-axum-booking-api/">Rust booking API guide</a>. Read the <a href="https://github.com/svajagan/seats-movie-open-source-experimental">source repository</a> to inspect the code and tests.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>How many seats are in the demo?</h3>
+    <p>There are 48 sample seats: six rows with eight seats in each row.</p>
+    <h3>Can I select more than two seats?</h3>
+    <p>Yes. The demo permits up to eight selected seats, provided each seat is available.</p>
+    <h3>Does it show real-time cinema availability?</h3>
+    <p>No. The default browser version uses fixed sample data. The separate API is also an in-memory demonstration and is not connected to a cinema operator.</p>
+    <h3>Can I use this as a production ticketing system?</h3>
+    <p>No. It is a learning and engineering prototype. Production ticketing requires durable inventory, authentication, authorization, transaction handling, payment integration, monitoring and operational safeguards.</p>
+
+    <p><a href="../../">Return to the interactive seat map demo</a> · <a href="../rust-axum-booking-api/">Read the Rust/Axum API guide</a></p>
+  </main>
+  <footer class="wrap">
+    <p>Original concept by Sunith · Independent implementation</p>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/LICENSE">MIT license</a>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues">GitHub issues ↗</a>
+  </footer>
+</body>
+</html>

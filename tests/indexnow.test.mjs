@@ -4,8 +4,11 @@ import { readFileSync } from "node:fs";
 import { payload, submit } from "../scripts/indexnow.mjs";
 
 const site = "https://svajagan.github.io/seats-movie-open-source-experimental/";
-const files = new Map([[site, "index.html"], [site + "contribute/", "contribute/index.html"],
-  [site + "indexnow.txt", "indexnow.txt"]]);
+const pages = ["", "contribute/", "guides/cinema-seat-map/", "guides/rust-axum-booking-api/"];
+const files = new Map([
+  ...pages.map(path => [site + path, path + "index.html"]),
+  [site + "indexnow.txt", "indexnow.txt"]
+]);
 
 test("verification stays within the project and matches the sitemap", () => {
   const body = payload();
@@ -36,6 +39,6 @@ for (const status of [200, 202, 403, 422, 429]) {
     }, 1);
     if (status === 200 || status === 202) await result;
     else await assert.rejects(result, new RegExp("HTTP " + status));
-    assert.equal(calls.length, 4);
+    assert.equal(calls.length, pages.length + 2);
   });
 }
