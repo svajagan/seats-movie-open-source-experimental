@@ -63,7 +63,7 @@ Only increment the booking sequence after a successful domain booking, preservin
 
 ### 4.4 Deterministic show listing
 
-Sort show summaries by a documented stable key (show start time, then show ID) before returning them. Treat timestamps as strings only if the format is validated and lexicographically sortable; otherwise introduce a typed/validated timestamp representation or choose show ID as the initial deterministic key. Do not assume arbitrary timestamp strings sort chronologically.
+Sort show summaries by show ID for the current demo API. This is deterministic without making assumptions about the semantics of the existing free-form `starts_at` strings. Chronological ordering is intentionally deferred until timestamps have a validated format and timezone contract; then define and test a chronological key with show ID as a tie-breaker.
 
 ### 4.5 API testability and lock scope
 
