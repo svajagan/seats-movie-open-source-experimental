@@ -8,6 +8,7 @@ pub enum BookingError {
     DuplicateSeat(String),
     InvalidSeat(String),
     SeatUnavailable(String),
+    PriceOverflow,
 }
 
 impl fmt::Display for BookingError {
@@ -17,6 +18,7 @@ impl fmt::Display for BookingError {
             Self::DuplicateSeat(seat) => write!(f, "Seat {seat} was selected more than once."),
             Self::InvalidSeat(seat) => write!(f, "Seat {seat} does not exist for this show."),
             Self::SeatUnavailable(seat) => write!(f, "Seat {seat} is no longer available."),
+            Self::PriceOverflow => write!(f, "The booking total exceeds the supported price range."),
         }
     }
 }
@@ -128,6 +130,14 @@ impl Show {
             }
         }
 
+        // Calculate the total before mutating inventory. A failed calculation
+        // must preserve the same all-or-nothing guarantee as seat validation.
+        let seat_count = u32::try_from(requested_seats.len())
+            .map_err(|_| BookingError::PriceOverflow)?;
+        let total_price_inr = self.summary.price_inr
+            .checked_mul(seat_count)
+            .ok_or(BookingError::PriceOverflow)?;
+
         // Validate the entire request before changing inventory: all-or-nothing.
         for seat in &requested_seats {
             self.booked_seats.insert(seat.clone());
@@ -136,7 +146,7 @@ impl Show {
         Ok(Booking {
             id: booking_id.into(),
             show_id: self.summary.id.clone(),
-            total_price_inr: self.summary.price_inr * requested_seats.len() as u32,
+            total_price_inr,
             seats: requested_seats,
         })
     }
@@ -182,6 +192,27 @@ mod tests {
                 .unwrap()
                 .available
         );
+    }
+
+    #[test]
+    fn rejects_price_overflow_without_partial_booking() {
+        let mut show = Show::new(
+            "show-overflow",
+            "Sample Film",
+            "Sample Theatre",
+            "2026-12-14T10:30:00+05:30",
+            u32::MAX,
+            vec!['A'],
+            4,
+        );
+
+        assert_eq!(
+            show.book("booking-overflow", vec!["A1".into(), "A2".into()])
+                .unwrap_err(),
+            BookingError::PriceOverflow
+        );
+        let seat_map = show.seat_map();
+        assert!(seat_map.seats.iter().all(|seat| seat.available));
     }
 
     #[test]
