@@ -54,7 +54,7 @@ test("task cards link to documented issues and have agent briefs", () => {
 
 test("homepage provides answer-ready project facts and visible FAQ structured data", () => {
   const homepage = readFileSync("index.html", "utf8");
-  const structuredData = [...homepage.matchAll(/<script type="application\\/ld\\+json">([\s\S]*?)<\\/script>/g)]
+  const structuredData = [...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map((match) => JSON.parse(match[1]));
   const sourceCode = structuredData.find((item) => item["@type"] === "SoftwareSourceCode");
   const faq = structuredData.find((item) => item["@type"] === "FAQPage");
