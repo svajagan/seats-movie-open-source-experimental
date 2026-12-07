@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, existsSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+test("Cloudflare Pages build publishes only the explicit static-site allowlist", () => {
+  const output = mkdtempSync(join(tmpdir(), "seats-movie-pages-"));
+  try {
+    execFileSync(process.execPath, ["scripts/build-pages.mjs", output], {
+      stdio: "pipe",
+    });
+
+    for (const file of [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "sitemap.xml",
+      "robots.txt",
+      "indexnow.txt",
+      "_headers",
+      "assets/seat.svg",
+      "contribute/index.html",
+      "contribute/tasks.js",
+    ]) {
+      assert.ok(existsSync(join(output, file)), file);
+      assert.ok(statSync(join(output, file)).isFile(), file);
+    }
+
+    for (const forbidden of [
+      "Cargo.toml",
+      "AGENTS.md",
+      "SECURITY.md",
+      "README.md",
+      "crates",
+      "docs",
+      ".github",
+      "wrangler.toml",
+    ]) {
+      assert.equal(existsSync(join(output, forbidden)), false, forbidden);
+    }
+
+    const html = readFileSync(join(output, "index.html"), "utf8");
+    assert.match(html, /Independent demo — not the official seats\.movie website\./);
+    assert.match(html, /href="https:\/\/seats\.movie\//);
+  } finally {
+    rmSync(output, { recursive: true, force: true });
+  }
+});
