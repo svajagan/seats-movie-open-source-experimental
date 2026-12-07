@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -62,4 +62,15 @@ test("Cloudflare Pages build publishes only the explicit static-site allowlist",
   } finally {
     rmSync(temporaryRoot, { recursive: true, force: true });
   }
+});
+
+test("Cloudflare build refuses to use an arbitrary repository directory as output", () => {
+  const result = spawnSync(
+    process.execPath,
+    ["scripts/build-pages.mjs", "docs"],
+    { encoding: "utf8" },
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Build output must be/);
+  assert.ok(existsSync("docs/deployment/cloudflare-migration.md"));
 });
