@@ -24,15 +24,17 @@ Never change registrar nameservers, DNS records, canonical URLs, or production r
 
 The current frontend is plain HTML, CSS, JavaScript, and local assets. It has no framework build step or npm dependency requirement. This makes the static frontend a good candidate for Pages.
 
-Proposed Pages settings:
+Proposed Pages settings (represented in repository configuration):
 - Connect the GitHub repository and the reviewed deployment branch.
-- Build command: none (static assets).
-- Build output directory: repository root only if the Pages configuration is set to publish the root; otherwise use a dedicated staging directory containing only public website assets.
-- Do not publish Rust source, repository metadata, contributor-only files, secrets, or internal docs as website assets.
+- Build command: `node scripts/build-pages.mjs`.
+- Build output directory: `dist` (configured in `wrangler.toml`).
+- The build script copies only the explicit public asset allowlist; it excludes Rust source, repository metadata, private docs, and Wrangler configuration.
 - Preserve relative asset paths and the `/contribute/` route.
 - Keep the browser simulation as the default experience.
 
-The current GitHub Pages workflow explicitly stages a limited set of website files into `_site`. Reuse that allowlist concept if adding a Cloudflare build/staging step. Do not expose the whole repository root without checking every file that would become public.
+The repository includes `wrangler.toml`, `_headers`, and a staging script with a test that checks the published tree. Do not point Cloudflare at the raw repository root; use the generated `dist` directory.
+
+If a Cloudflare Pages project already exists, first run `npx wrangler pages download config <existing-project-name>` in a local clone and compare the downloaded settings with `wrangler.toml`. Cloudflare treats a Wrangler Pages config as the source of truth; do not deploy until existing bindings, compatibility settings, and project configuration have been reconciled.
 
 ## Phase 2 — Routing and API behavior
 
