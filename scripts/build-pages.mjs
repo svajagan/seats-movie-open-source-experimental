@@ -14,7 +14,7 @@ const publicFiles = [
 ];
 const publicDirectories = ["assets", "contribute"];
 
-if (output === root || output.startsWith(root + "/") && output === root) {
+if (output === root) {
   throw new Error("Refusing to use the repository root as the build output.");
 }
 
