@@ -4,7 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 const base = new URL("https://svajagan.github.io/seats-movie-open-source-experimental/");
-const pages = ["", "contribute/"];
+const pages = ["", "contribute/", "guides/cinema-seat-map/", "guides/rust-axum-booking-api/"];
 const proof = "indexnow.txt";
 
 export function payload() {
