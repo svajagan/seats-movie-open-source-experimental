@@ -68,6 +68,23 @@ node --test
 
 For a local Chrome layout and interaction check, run `node scripts/browser-smoke.mjs`. Set `CHROME_BIN` to your Chrome executable if it is not named `google-chrome`.
 
+### Cloudflare Pages (static frontend)
+
+The browser demo is a static HTML/CSS/JavaScript site, so Cloudflare Pages can host it without moving the Rust API or adding a server runtime. The repository includes a staging script that copies only the approved public website files into `dist/`; it deliberately excludes Rust source, internal documentation, and repository metadata.
+
+Build and preview locally:
+
+```sh
+node scripts/build-pages.mjs
+npx wrangler pages dev dist
+```
+
+For a new Pages project, connect this repository, use `main` as the production branch, set the build command to `node scripts/build-pages.mjs`, and set the build output directory to `dist`. Pull requests can use Cloudflare preview deployments before changing the production hostname.
+
+If a Pages project already exists, first reconcile its current dashboard settings with the checked-in `wrangler.toml`. Cloudflare recommends downloading the existing project configuration with `npx wrangler pages download config <project-name>`; do this in a clean working tree and review the generated changes before committing, because the command can overwrite the local Wrangler file.
+
+This migration prepares only the static frontend. The Axum API remains a loopback-only, in-memory demo; it is not deployed by Pages. Keep GitHub Pages available as rollback until the Cloudflare preview, headers, contributor form, and custom-domain routing have all been verified. See [the Cloudflare migration plan](docs/deployment/cloudflare-migration.md) for the staged checklist and API boundary.
+
 ### Rust API
 
 Install stable Rust with [rustup](https://rustup.rs/), then:
