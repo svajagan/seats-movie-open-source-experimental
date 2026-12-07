@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync, rmSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync, existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 test("Cloudflare Pages build publishes only the explicit static-site allowlist", () => {
-  const output = resolve("dist");
+  const temporaryRoot = mkdtempSync(join(tmpdir(), "seats-movie-pages-"));
+  const output = join(temporaryRoot, "dist");
   try {
-    execFileSync(process.execPath, ["scripts/build-pages.mjs"], {
+    execFileSync(process.execPath, ["scripts/build-pages.mjs", output], {
       stdio: "pipe",
     });
 
@@ -58,6 +60,6 @@ test("Cloudflare Pages build publishes only the explicit static-site allowlist",
     assert.match(html, /Independent demo — not the official seats\.movie website\./);
     assert.match(html, /href="https:\/\/seats\.movie\//);
   } finally {
-    rmSync(output, { recursive: true, force: true });
+    rmSync(temporaryRoot, { recursive: true, force: true });
   }
 });
