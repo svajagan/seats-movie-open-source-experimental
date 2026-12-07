@@ -83,7 +83,13 @@ async fn health() -> Json<serde_json::Value> {
 
 async fn list_shows(State(state): State<AppState>) -> Json<Vec<ShowSummary>> {
     let store = state.store.lock().await;
-    Json(store.shows.values().map(Show::summary).collect())
+    Json(sorted_show_summaries(&store.shows))
+}
+
+fn sorted_show_summaries(shows: &HashMap<String, Show>) -> Vec<ShowSummary> {
+    let mut summaries: Vec<_> = shows.values().map(Show::summary).collect();
+    summaries.sort_by(|left, right| left.id.cmp(&right.id));
+    summaries
 }
 
 async fn get_seats(
@@ -162,5 +168,41 @@ fn seed_store() -> Store {
     Store {
         shows: HashMap::from([(show.summary().id.clone(), show)]),
         next_booking_number: 1,
+    }
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn show_summaries_are_sorted_by_id() {
+        let alpha = Show::new(
+            "show-b",
+            "B Film",
+            "Theatre",
+            "2026-12-14T12:00:00+05:30",
+            180,
+            vec!['A'],
+            2,
+        );
+        let beta = Show::new(
+            "show-a",
+            "A Film",
+            "Theatre",
+            "2026-12-14T10:00:00+05:30",
+            180,
+            vec!['A'],
+            2,
+        );
+        let shows = HashMap::from([
+            (alpha.summary().id.clone(), alpha),
+            (beta.summary().id.clone(), beta),
+        ]);
+
+        let summaries = sorted_show_summaries(&shows);
+        let ids: Vec<_> = summaries.iter().map(|show| show.id.as_str()).collect();
+        assert_eq!(ids, vec!["show-a", "show-b"]);
     }
 }
