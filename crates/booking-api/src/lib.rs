@@ -96,12 +96,21 @@ async fn create_booking(
     State(state): State<AppState>,
     payload: Result<Json<CreateBookingRequest>, JsonRejection>,
 ) -> Result<(StatusCode, Json<Booking>), ApiError> {
-    let Json(request) = payload.map_err(|_| {
-        ApiError(
-            StatusCode::BAD_REQUEST,
-            "invalid_json",
-            "Request body must be valid JSON with show_id and seats.".into(),
-        )
+    let Json(request) = payload.map_err(|rejection| {
+        let rejected_status = rejection.into_response().status();
+        if rejected_status == StatusCode::PAYLOAD_TOO_LARGE {
+            ApiError(
+                StatusCode::PAYLOAD_TOO_LARGE,
+                "request_too_large",
+                "Request body exceeds the 16 KiB limit.".into(),
+            )
+        } else {
+            ApiError(
+                StatusCode::BAD_REQUEST,
+                "invalid_json",
+                "Request body must be valid JSON with show_id and seats.".into(),
+            )
+        }
     })?;
 
     if request.show_id.is_empty() || request.show_id.len() > 64 {
