@@ -54,7 +54,7 @@ test("task cards link to documented issues and have agent briefs", () => {
 
 test("homepage provides answer-ready facts without obsolete FAQ rich-result markup", () => {
   const homepage = readFileSync("index.html", "utf8");
-  const structuredData = [...homepage.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)]
+  const structuredData = [...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map((match) => JSON.parse(match[1]));
   const sourceCode = structuredData.find((item) => item["@type"] === "SoftwareSourceCode");
 
@@ -62,11 +62,11 @@ test("homepage provides answer-ready facts without obsolete FAQ rich-result mark
   assert.ok(sourceCode.keywords.includes("open-source movie seat booking"));
   assert.ok(sourceCode.keywords.includes("Rust booking engine"));
   assert.doesNotMatch(homepage, /"@type": "FAQPage"/);
-  assert.match(homepage, /What is this movie seat booking demo\\?/);
+  assert.ok(homepage.includes("What is this movie seat booking demo?"));
   assert.match(homepage, /independent open-source software demo/);
   assert.match(homepage, /not a production reservation system/);
-  assert.match(homepage, /guides\\/cinema-seat-map\\//);
-  assert.match(homepage, /guides\\/rust-axum-booking-api\\//);
+  assert.ok(homepage.includes("guides/cinema-seat-map/"));
+  assert.ok(homepage.includes("guides/rust-axum-booking-api/"));
 });
 
 test("technical guide pages answer distinct search intents with grounded facts", () => {
@@ -80,8 +80,8 @@ test("technical guide pages answer distinct search intents with grounded facts",
   assert.match(seatMap, /does not contact a cinema/);
 
   assert.match(api, /framework-independent Rust types and rules/);
-  assert.match(api, /HTTP <code>409 Conflict<\\/code>/);
+  assert.ok(api.includes("HTTP <code>409 Conflict</code>"));
   assert.match(api, /validates the entire selection first/);
-  assert.match(api, /127\\.0\\.0\\.1:3000/);
+  assert.ok(api.includes("127.0.0.1:3000"));
   assert.match(api, /not a production booking service/);
 });
