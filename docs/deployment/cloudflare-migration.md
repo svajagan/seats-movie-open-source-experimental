@@ -57,6 +57,10 @@ Once the target hostname is confirmed and the Cloudflare deployment is live:
 
 Do not add permissive wildcard CORS, public admin endpoints, secrets in frontend variables, or payment/ticket flows as part of a hosting migration.
 
+## Cloudflare dashboard setup
+
+For a new Pages project, connect the repository, choose `main` as the production branch, set build command to `node scripts/build-pages.mjs`, and set build output to `dist`. Keep preview deployments enabled for pull requests. For an existing Pages project, reconcile its downloaded Wrangler config first as described above. Cloudflare's Git integration deploys pushes and creates preview deployments; a PR preview should be validated before switching the production hostname.
+
 ## Verification checklist
 
 - [ ] Cloudflare Pages project and branch settings confirmed.
