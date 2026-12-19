@@ -32,10 +32,12 @@ jobs:
           enablement: true
       - name: Stage only public website files
         run: |
-          mkdir -p _site/contribute
+          mkdir -p _site/contribute _site/guides/cinema-seat-map _site/guides/rust-axum-booking-api
           cp index.html styles.css app.js sitemap.xml robots.txt indexnow.txt _site/
           cp -r assets _site/
           cp contribute/index.html contribute/*.js _site/contribute/
+          cp guides/cinema-seat-map/index.html _site/guides/cinema-seat-map/
+          cp guides/rust-axum-booking-api/index.html _site/guides/rust-axum-booking-api/
       - name: Upload site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

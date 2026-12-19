@@ -46,6 +46,18 @@ nav a[aria-current], .eyebrow, h1 span { color: var(--accent); }
 }
 h1, h2, h3 { line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
 h1 { font-size: clamp(2.2rem, 4.2vw, 3.55rem); letter-spacing: -.06em; margin-top: 10px; }
+.guide-article { max-width: 860px; padding-block: 42px 72px; }
+.guide-article h1 { margin: 12px 0 18px; }
+.guide-article h2 { margin: 38px 0 14px; }
+.guide-article h3 { margin: 22px 0 8px; }
+.guide-article p, .guide-article li { color: var(--muted); max-width: 75ch; }
+.guide-article p { margin: 0 0 14px; }
+.guide-article ul, .guide-article ol { margin: 10px 0 18px; padding-left: 1.5rem; }
+.guide-article li { margin: 7px 0; }
+.guide-article .lead { color: var(--text); font-size: 1.15rem; max-width: 68ch; }
+.guide-article pre { overflow-x: auto; padding: 16px; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.guide-article table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+.guide-article th, .guide-article td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 h2 { font-size: 1.6rem; }
 h3 { font-size: 1.3rem; }
 .mode { display: flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 5px; }

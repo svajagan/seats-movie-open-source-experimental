@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Rust and Axum Movie Booking API Example | Seats Movie</title>
+  <meta name="description" content="Explore a small Rust and Axum movie seat booking API: shows, seat availability, booking validation, HTTP 409 conflicts and all-or-nothing seat selection.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://svajagan.github.io/seats-movie-open-source-experimental/guides/rust-axum-booking-api/">
+  <link rel="icon" href="../../assets/seat.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Seats Movie">
+  <meta property="og:title" content="Rust and Axum Movie Booking API Example | Seats Movie">
+  <meta property="og:description" content="Explore a small Rust and Axum movie seat booking API: shows, seat availability, booking validation, HTTP 409 conflicts and all-or-nothing seat selection.">
+  <meta property="og:url" content="https://svajagan.github.io/seats-movie-open-source-experimental/guides/rust-axum-booking-api/">
+  <meta property="og:image" content="https://svajagan.github.io/seats-movie-open-source-experimental/assets/seats-demo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seats Movie open-source seat booking demo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Rust and Axum Movie Booking API Example",
+    "url": "https://svajagan.github.io/seats-movie-open-source-experimental/guides/rust-axum-booking-api/",
+    "description": "A technical guide to the independent Seats Movie Rust booking domain and Axum HTTP API.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Seats Movie",
+      "url": "https://svajagan.github.io/seats-movie-open-source-experimental/"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "name": "Seats Movie booking engine",
+      "codeRepository": "https://github.com/svajagan/seats-movie-open-source-experimental",
+      "programmingLanguage": "Rust"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../../"><img src="../../assets/seat.svg" width="34" height="34" alt="">Seats Movie</a>
+      <a href="../../">Demo</a>
+      <a href="../cinema-seat-map/">Seat map guide</a>
+      <a href="../../contribute/">Contribute</a>
+      <a class="source" href="https://github.com/svajagan/seats-movie-open-source-experimental">GitHub ↗</a>
+    </nav>
+  </header>
+  <aside class="notice" aria-label="Independent demo notice">
+    <div class="wrap">
+      <p><strong>Independent demo — not the official seats.movie website.</strong> Unaffiliated with Sunith, creator of the original concept.</p>
+      <a href="https://seats.movie/" target="_blank" rel="noopener noreferrer">Visit seats.movie ↗</a>
+    </div>
+  </aside>
+  <main class="wrap guide-article" id="main">
+    <p class="eyebrow">Technical guide / Rust + Axum</p>
+    <h1>Rust and Axum movie seat booking API example</h1>
+    <p class="lead">This repository separates booking rules from HTTP handling. The Rust domain validates a complete seat request before changing inventory; the Axum service exposes the demo through JSON endpoints.</p>
+    <p><a class="cta" href="https://github.com/svajagan/seats-movie-open-source-experimental">View source code on GitHub →</a></p>
+
+    <h2>Architecture at a glance</h2>
+    <ul>
+      <li><strong>booking-domain:</strong> framework-independent Rust types and rules for shows, seat maps, availability, booking validation and price calculation.</li>
+      <li><strong>booking-api:</strong> an Axum HTTP layer that exposes show listings, seat availability and booking creation.</li>
+      <li><strong>Browser interface:</strong> a static JavaScript simulation by default, with an explicit API mode for a same-origin API connection.</li>
+    </ul>
+    <p>The API currently binds to <code>127.0.0.1:3000</code> and stores sample inventory in memory. Inventory resets when the process restarts. This is a local learning example, not a production booking service.</p>
+
+    <h2>HTTP endpoints</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td><code>/health</code></td><td>Health check</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/shows</code></td><td>List sample shows</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/shows/{show_id}/seats</code></td><td>Read a show's seat availability</td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/bookings</code></td><td>Create a demo booking</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Example booking request</h2>
+    <p>Send a show identifier and the complete set of requested seat labels:</p>
+    <pre><code>{
+  "show_id": "show-001",
+  "seats": ["A1", "A2"]
+}</code></pre>
+    <p>The API limits request bodies to 16 KiB and bookings to eight seats. Invalid input returns structured JSON errors. If a requested seat is no longer available, the API returns HTTP <code>409 Conflict</code>.</p>
+
+    <h2>Why all-or-nothing validation matters</h2>
+    <p>Imagine a request for seats A1 and A2 where A1 is free but A2 has already been booked. A careless implementation might reserve A1 before discovering the conflict on A2. The booking domain avoids this partial update: it validates the entire selection first and only then mutates the in-memory inventory.</p>
+    <p>This invariant applies to one booking operation in the current process. The API serializes booking mutations within that process, but this is not a substitute for durable database transactions or coordination across multiple server instances.</p>
+
+    <h2>Run the API locally</h2>
+    <p>Install stable Rust using <a href="https://rustup.rs/">rustup</a>, clone the repository, and run these commands from its root:</p>
+    <pre><code>cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace --all-features
+cargo run -p booking-api</code></pre>
+    <p>The API listens at <code>http://127.0.0.1:3000</code>. Check the sample show response with:</p>
+    <pre><code>curl http://127.0.0.1:3000/api/shows</code></pre>
+    <p>The API serves JSON only. To use the browser interface in API mode, serve the static files through a same-origin development server that forwards <code>/api/</code> requests to the local API, then open <code>/?mode=api</code>. A plain static file server does not provide that proxy.</p>
+
+    <h2>What is intentionally not included?</h2>
+    <ul>
+      <li>Durable storage or database transactions.</li>
+      <li>Authentication, authorization or user accounts.</li>
+      <li>Distributed seat locking, expiring holds or multi-instance coordination.</li>
+      <li>Payment processing, refunds, ticket issuance or live cinema inventory.</li>
+      <li>Production TLS configuration, rate limiting and operational monitoring.</li>
+    </ul>
+    <p>Do not expose this demo API publicly or use it with personal or payment data. A production system would need a threat model, persistent transactional storage, concurrency design, idempotency, observability and security review.</p>
+
+    <h2>Explore related material</h2>
+    <p>Try the <a href="../../">interactive movie seat booking demo</a>, read the <a href="../cinema-seat-map/">cinema seat map guide</a>, or inspect the <a href="https://github.com/svajagan/seats-movie-open-source-experimental">complete source repository</a>.</p>
+  </main>
+  <footer class="wrap">
+    <p>Original concept by Sunith · Independent implementation</p>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/LICENSE">MIT license</a>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/svajagan/seats-movie-open-source-experimental/issues">GitHub issues ↗</a>
+  </footer>
+</body>
+</html>

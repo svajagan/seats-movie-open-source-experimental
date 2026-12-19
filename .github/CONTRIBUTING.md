@@ -1,48 +1,53 @@
-# Contributing
+# Contributing to Seats Movie
 
-Thank you for helping with this independent movie-seat booking experiment. **Contributions are welcome from everyone**, regardless of experience, location, employer, or whether you use AI coding tools.
+Thanks for considering a contribution. This is an independent, open-source movie-seat booking demo built around Rust, Axum and a browser-based seat map. Contributions are welcome from first-time contributors, Rust developers, frontend engineers, accessibility testers, documentation writers and people using AI coding assistants.
 
-## Find your first task
+You do not need write access to the upstream repository to contribute.
 
-Read [AGENTS.md](../AGENTS.md), [SECURITY.md](../SECURITY.md) and the [code of conduct](../CODE_OF_CONDUCT.md). Use the [task guide](../agent-tasks.md) or the [filterable board](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/). Check for overlapping pull requests and comment on the issue with your plan. A keyboard test report, verified setup correction or clearer example is a welcome contribution.
+## 1. Choose a task
 
-## How to submit a pull request
+- Browse [open issues](https://github.com/svajagan/seats-movie-open-source-experimental/issues) and [open pull requests](https://github.com/svajagan/seats-movie-open-source-experimental/pulls).
+- Explore the [interactive contributor board](https://svajagan.github.io/seats-movie-open-source-experimental/contribute/) or the [task guide](../agent-tasks.md).
+- Read [AGENTS.md](../AGENTS.md), [SECURITY.md](../SECURITY.md) and the [Code of Conduct](../CODE_OF_CONDUCT.md).
+- Comment on the relevant issue with your proposed scope before starting substantial work. Check that another contributor has not already taken it.
 
-This repository is public and accepts community contributions through pull requests. You do not need write access to the upstream repository.
+Small contributions matter: a reproducible keyboard-accessibility report, a verified API example, a corrected setup step or a focused regression test can all be useful.
+
+## 2. Create and submit a pull request
 
 1. Fork `svajagan/seats-movie-open-source-experimental` on GitHub.
 2. Create a descriptive branch in your fork.
-3. Make a focused change and test it.
-4. Push the branch to your fork.
-5. Open a pull request targeting the upstream `main` branch and explain the problem and solution.
+3. Make one focused change and add or update tests where appropriate.
+4. Run the relevant checks and review the complete diff.
+5. Push your branch to your fork.
+6. Open a pull request targeting the upstream `main` branch. Explain the problem, the change, and how you tested it.
 
-Please do not request direct write access just to submit a change. Maintainers review and merge pull requests; contributors cannot bypass review or push directly to the upstream default branch.
+Do not push directly to the upstream `main` branch. Maintainers review and merge pull requests; contributors do not need upstream write access.
 
-## Important attribution
+## 3. Understand the architecture
 
-The original idea and concept belong to **Sunith**, creator of [seats.movie](https://seats.movie/). This project does not claim ownership of that idea and is not the official seats.movie project. Preserve this attribution in documentation and public descriptions.
+**Rust owns the booking rules and authoritative server-side validation.** The workspace is organized as follows:
 
-## Rust-first development
+- `crates/booking-domain` — framework-independent booking rules, availability and validation.
+- `crates/booking-api` — HTTP transport built with Axum.
+- `index.html`, `styles.css`, `app.js` — browser presentation and interaction.
+- `contribute/` — public contributor board and task briefs.
 
-**Rust is the foundation for core application logic and backend services.** The workspace contains:
+Development principles:
 
-- `crates/booking-domain` — framework-independent booking rules and validation.
-- `crates/booking-api` — HTTP API built with Axum.
-- Browser presentation may use HTML, CSS, and JavaScript. Keep business rules and authoritative booking validation in Rust.
+- Use stable, idiomatic Rust and prefer safe code.
+- Keep domain logic independent of HTTP handlers.
+- Validate every requested seat before mutating inventory; multi-seat bookings must be all-or-nothing.
+- Treat server-side availability and prices as authoritative in API mode.
+- Add tests for booking rules, invalid input and failure cases.
+- Keep dependencies minimal and review their licenses, maintenance and security advisories.
+- Use WebAssembly only when it provides a clear, measured benefit.
 
-Development standards:
+The current API is a local demonstration with in-memory state. It is not a production booking service. Do not expose it publicly, connect real customer data, process payments or issue real tickets.
 
-- Prefer stable Rust and idiomatic, safe code.
-- Keep unsafe Rust out unless essential; document and review any unsafe block carefully.
-- Keep domain logic independent of HTTP frameworks.
-- Validate all requested seats before mutating inventory; multi-seat bookings must be all-or-nothing.
-- Add unit and integration tests for business-critical behavior.
-- Keep dependencies minimal and review their licenses, maintenance, and security advisories.
-- Use Rust compiled to WebAssembly only where it provides a clear benefit.
+## 4. Run the checks
 
-## Local checks
-
-For the browser, follow the [local setup instructions](../README.md#run-locally). Use Node.js 22+ to run these checks without installing dependencies.
+For browser changes, use Node.js 22 or later. No npm installation is required for the repository's current checks.
 
 ```sh
 node --check app.js
@@ -50,48 +55,57 @@ node --check contribute/tasks.js
 node --test
 ```
 
-For the Rust workspace, run these commands from the repository root.
+For a local Chrome layout and interaction check, run:
 
-```bash
+```sh
+node scripts/browser-smoke.mjs
+```
+
+For Rust changes, run these commands from the repository root:
+
+```sh
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 cargo audit
 ```
 
-For the API, run `cargo run -p booking-api`. The current server uses in-memory demo data and is not production-ready.
+If a command cannot run in your environment, say so in the pull request. Do not report a check as passing unless it completed successfully.
 
-## Ways to contribute
+## 5. Areas where help is useful
 
-- Improve booking-domain rules and test coverage.
-- Propose storage or seat-hold designs for review before implementation.
-- Improve API validation, error responses, and observability.
-- Improve responsive layouts and accessibility.
-- Improve documentation and developer experience.
-- Review pull requests and report reproducible bugs.
+- **Rust domain:** booking invariants, seat validation, atomicity and tests.
+- **Axum API:** request validation, consistent errors, integration tests and observability.
+- **Frontend:** responsive layout, keyboard navigation and clear demo states.
+- **Accessibility:** screen-reader announcements, focus behavior, contrast and reduced-motion support.
+- **Documentation:** setup instructions, API examples and architecture explanations.
+- **Design research:** persistence and expiring seat-hold proposals. Discuss designs before implementing infrastructure.
 
-## AI-assisted pull requests
+## 6. AI-assisted contributions
 
-AI-assisted contributions are welcome. Please:
+AI-assisted work is welcome. The human submitting the pull request is responsible for the result.
 
-1. Disclose the coding assistant and model used in the pull request description.
-2. Explain what the tool generated or changed.
-3. Review the complete diff yourself and test the result.
-4. Follow the Rust-first architecture for core logic and services.
-5. Remove generated code that is unnecessary, insecure, inaccessible, or inconsistent.
-6. Do not include secrets, personal data, or proprietary materials.
+- Disclose the coding assistant and model used in the pull request description.
+- Briefly describe what the tool helped generate or change.
+- Review the complete diff; do not rely on an agent's summary.
+- Run relevant tests and personally verify the behavior.
+- Remove unnecessary, insecure, inaccessible or unlicensed generated material.
+- Do not provide tools with secrets, personal data, private customer information or proprietary materials.
 
-AI tools are assistants, not legal authors or GitHub account owners. Credit the human account that submits the change and mention AI assistance transparently.
+AI tools are assistants, not maintainers or endorsers. Credit the human GitHub account submitting the contribution and be transparent about AI assistance.
 
-## Clean-room rule
+## 7. Attribution and clean-room rule
 
-Do not copy or request copies of seats.movie source code, images, branding, private assets, or APIs. Build an original implementation and use original or properly licensed assets only.
+The original idea and concept are attributed to **Sunith**, creator of [seats.movie](https://seats.movie/). This repository is an independent implementation and is not the official seats.movie project or affiliated with or endorsed by Sunith.
 
-## Before submitting
+Do not copy or request seats.movie source code, images, branding, private assets or APIs. Use original work or assets with compatible licenses. Preserve the attribution and independent-project notice in public documentation.
 
-- Keep changes focused.
-- Run the applicable CI checks.
-- Test the API and domain rules.
-- Test the interface at desktop and mobile widths.
-- Check that seat selection, totals, and demo confirmation still work.
-- Update documentation when behavior changes.
+## Before you submit
+
+- [ ] The change is focused and linked to an issue or clear problem.
+- [ ] Relevant checks have run, and their results are reported accurately.
+- [ ] Tests cover new or changed behavior where appropriate.
+- [ ] The complete diff has been reviewed for security, licensing and accessibility.
+- [ ] Documentation reflects any behavior change.
+- [ ] AI assistance is disclosed, if used.
+- [ ] No secrets, personal data or real customer/payment data are included.
